@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DentalCare.Mobile.Views.DashboardPage"
+    BackgroundColor="#F5F8FA"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,40,24,30" Spacing="20">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="DentalCare"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#123B4A"/>
+                <Label Text="{Binding ImeKorisnika, StringFormat='Dobrodošli, {0}!'}"
+                       FontSize="16"
+                       TextColor="#183E4C"
+                       FontAttributes="Bold"/>
+                <Label Text="{Binding Uloga}"
+                       FontSize="13"
+                       TextColor="#82949D"/>
+            </VerticalStackLayout>
+
+            <!-- CTA za pacijenta – Zakaži termin -->
+            <Border BackgroundColor="#087F8C"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20"
+                    IsVisible="{Binding JePacijent}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                        <Label Text="ZAKAŽITE PREGLED"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="#C8F4F1"/>
+                        <Label Text="Vrijeme je za zdrav osmijeh!"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                        <Button Text="Zakaži termin →"
+                                Command="{Binding ZakaziTerminCommand}"
+                                BackgroundColor="White"
+                                TextColor="#087F8C"
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                CornerRadius="12"
+                                HorizontalOptions="Start"
+                                Padding="15,8"/>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1"
+                           Text="🦷"
+                           FontSize="48"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Admin mreža 2x2 -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12" RowSpacing="12"
+                  IsVisible="{Binding JeAdmin}">
+
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="📅" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="Termini" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TerminiCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="👥" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="Pacijenti" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding PacijentiCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="🦷" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="Tretmani" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TretmaniCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="📊" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="Statistika" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding StatistikaCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+
+            <!-- Pacijent mreža -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12" RowSpacing="12"
+                  IsVisible="{Binding JePacijent}">
+
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="📅" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="Moji termini" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding MojiTerminiCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="📜" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="Historija" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding HistorijaCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="100">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="🦷" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="Usluge" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding UslugeCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+
+            <!-- Zajedničke kartice – Moj profil i Odjava -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,10,0,0">
+                <Border Grid.Column="0" BackgroundColor="#E2EAED" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="90">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="👤" FontSize="26" HorizontalOptions="Center"/>
+                        <Label Text="Moj profil" FontSize="14" FontAttributes="Bold" TextColor="#183E4C" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ProfilCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Column="1" BackgroundColor="#FDECEC" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="90">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="🚪" FontSize="26" HorizontalOptions="Center"/>
+                        <Label Text="Odjavi se" FontSize="14" FontAttributes="Bold" TextColor="#D9534F" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OdjaviCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

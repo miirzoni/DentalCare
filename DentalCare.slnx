@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="DentalCare.Mobile/DentalCare.Mobile.csproj" />
+  <Project Path="DentalCare.Mobile/DentalCare.Mobile.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

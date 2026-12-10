@@ -1,5 +1,4 @@
-﻿
-using DentalCare.Mobile.Views;
+﻿using DentalCare.Mobile.Views;
 
 namespace DentalCare.Mobile
 {
@@ -9,13 +8,10 @@ namespace DentalCare.Mobile
         {
             InitializeComponent();
 
-            Routing.RegisterRoute(
-                nameof(MainPage),
-                typeof(MainPage));
-
-            Routing.RegisterRoute(
-                nameof(RegisterPage),
-                typeof(RegisterPage));
+            // Registracija ruta (za stranice koje nisu ShellContent)
+            Routing.RegisterRoute(nameof(DashboardPage), typeof(DashboardPage));
+            Routing.RegisterRoute(nameof(PacijentiPage), typeof(PacijentiPage));
+            Routing.RegisterRoute(nameof(DodajKorisnikaPage), typeof(DodajKorisnikaPage)); // DODANO
         }
     }
 }
