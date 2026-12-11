@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:DentalCare.Mobile.Views"
+    x:Class="DentalCare.Mobile.Views.KreirajTerminPage"
+    BackgroundColor="#F5F8FA"
+    Title="Kreiraj termine">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,30" Spacing="16">
+
+            <Label Text="Odaberite datum:" FontSize="14" FontAttributes="Bold" TextColor="#183E4C"/>
+
+            <Picker ItemsSource="{Binding Datumi}" 
+                    SelectedItem="{Binding OdabraniDatum}"
+                    ItemDisplayBinding="{Binding StringFormat='{0:dd.MM.yyyy} (dddd)'}"
+                    BackgroundColor="White"/>
+
+            <Label Text="Kliknite na sat koji želite otvoriti (08:00 - 16:00):" FontSize="14" FontAttributes="Bold" TextColor="#183E4C" Margin="0,10,0,0"/>
+
+            <CollectionView ItemsSource="{Binding VremenskiSlotovi}">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="10" VerticalItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:KreirajTerminPage}}, Path=BindingContext.DodajSlotCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="{Binding .}" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

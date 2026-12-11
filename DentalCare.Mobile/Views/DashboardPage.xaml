@@ -57,11 +57,12 @@
                 </Grid>
             </Border>
 
-            <!-- Admin mreža 2x2 -->
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+            <!-- Admin mreža 2x2 + Kreiraj termine -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto"
                   ColumnSpacing="12" RowSpacing="12"
                   IsVisible="{Binding JeAdmin}">
 
+                <!-- Termini -->
                 <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
                         <Label Text="📅" FontSize="30" HorizontalOptions="Center"/>
@@ -72,6 +73,7 @@
                     </Border.GestureRecognizers>
                 </Border>
 
+                <!-- Pacijenti -->
                 <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
                         <Label Text="👥" FontSize="30" HorizontalOptions="Center"/>
@@ -82,6 +84,7 @@
                     </Border.GestureRecognizers>
                 </Border>
 
+                <!-- Tretmani -->
                 <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
                         <Label Text="🦷" FontSize="30" HorizontalOptions="Center"/>
@@ -92,6 +95,7 @@
                     </Border.GestureRecognizers>
                 </Border>
 
+                <!-- Statistika -->
                 <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
                         <Label Text="📊" FontSize="30" HorizontalOptions="Center"/>
@@ -101,6 +105,17 @@
                         <TapGestureRecognizer Command="{Binding StatistikaCommand}"/>
                     </Border.GestureRecognizers>
                 </Border>
+
+                <!-- Kreiraj termine -->
+                <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#E2EAED" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="90">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                        <Label Text="➕" FontSize="26" HorizontalOptions="Center"/>
+                        <Label Text="Kreiraj slobodne termine" FontSize="14" FontAttributes="Bold" TextColor="#183E4C" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding KreirajTerminCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
             </Grid>
 
             <!-- Pacijent mreža -->
@@ -108,6 +123,7 @@
                   ColumnSpacing="12" RowSpacing="12"
                   IsVisible="{Binding JePacijent}">
 
+                <!-- Moji termini -->
                 <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
                         <Label Text="📅" FontSize="30" HorizontalOptions="Center"/>
@@ -118,6 +134,7 @@
                     </Border.GestureRecognizers>
                 </Border>
 
+                <!-- Historija -->
                 <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
                         <Label Text="📜" FontSize="30" HorizontalOptions="Center"/>
@@ -128,6 +145,7 @@
                     </Border.GestureRecognizers>
                 </Border>
 
+                <!-- Usluge -->
                 <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="100">
                     <VerticalStackLayout VerticalOptions="Center" Spacing="6">
                         <Label Text="🦷" FontSize="30" HorizontalOptions="Center"/>

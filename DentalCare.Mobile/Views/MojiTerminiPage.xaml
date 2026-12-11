@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:DentalCare.Mobile.Views"
+    xmlns:converters="clr-namespace:DentalCare.Mobile.Converters"
+    x:Class="DentalCare.Mobile.Views.MojiTerminiPage"
+    BackgroundColor="#F5F8FA"
+    Title="Moji termini">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:StatusToBoolConverter x:Key="StatusToBoolConverter" />
+            <converters:IsStringNotEmptyConverter x:Key="IsStringNotEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+
+        <Label Grid.Row="0" 
+               Text="Svi moji termini:" 
+               FontSize="16" 
+               FontAttributes="Bold" 
+               TextColor="#183E4C" 
+               Margin="0,0,0,15"/>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding MojiTermini}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="16" FontAttributes="Bold" TextColor="#183E4C"/>
+                                <Label Text="{Binding Status}" FontSize="13" TextColor="#087F8C" FontAttributes="Bold"/>
+                                <Label Text="{Binding Dijagnoza}" FontSize="12" TextColor="#82949D" IsVisible="{Binding Dijagnoza, Converter={StaticResource IsStringNotEmptyConverter}}"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1"
+                                    Text="Otkaži"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:MojiTerminiPage}}, Path=BindingContext.OtkaziTerminCommand}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}, ConverterParameter=Zauzet}"
+                                    BackgroundColor="#FDECEC"
+                                    TextColor="#D9534F"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    HeightRequest="40"
+                                    CornerRadius="10"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

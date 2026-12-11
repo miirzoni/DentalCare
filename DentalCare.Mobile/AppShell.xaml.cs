@@ -8,10 +8,14 @@ namespace DentalCare.Mobile
         {
             InitializeComponent();
 
-            // Registracija ruta (za stranice koje nisu ShellContent)
             Routing.RegisterRoute(nameof(DashboardPage), typeof(DashboardPage));
             Routing.RegisterRoute(nameof(PacijentiPage), typeof(PacijentiPage));
-            Routing.RegisterRoute(nameof(DodajKorisnikaPage), typeof(DodajKorisnikaPage)); // DODANO
+            Routing.RegisterRoute(nameof(DodajKorisnikaPage), typeof(DodajKorisnikaPage));
+            Routing.RegisterRoute(nameof(UrediPacijentaPage), typeof(UrediPacijentaPage));
+            Routing.RegisterRoute(nameof(KreirajTerminPage), typeof(KreirajTerminPage));
+            Routing.RegisterRoute(nameof(TerminiPage), typeof(TerminiPage));
+            Routing.RegisterRoute(nameof(ZakaziTerminPage), typeof(ZakaziTerminPage)); // DODANO
+            Routing.RegisterRoute(nameof(MojiTerminiPage), typeof(MojiTerminiPage));
         }
     }
 }

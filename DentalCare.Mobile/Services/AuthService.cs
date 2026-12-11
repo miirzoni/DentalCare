@@ -12,14 +12,20 @@ namespace DentalCare.Mobile.Services
             _db = db;
         }
 
-        public async Task<bool> PrijaviAsync(string email, string lozinka)
+        // Promijenjena metoda da vraća string (poruku) umjesto samo bool
+        public async Task<string?> PrijaviAsync(string email, string lozinka)
         {
             var korisnik = await _db.KorisnikPoEmailAsync(email);
+
             if (korisnik == null || korisnik.Lozinka != lozinka)
-                return false;
+                return "Pogrešno korisničko ime ili lozinka.";
+
+            // Provjera da li je pacijent odobren
+            if (korisnik.Uloga == "Pacijent" && korisnik.StatusLijecenja == "Ceka")
+                return "Vaš nalog još nije odobren od strane ordinacije. Molimo sačekajte.";
 
             TrenutniKorisnik = korisnik;
-            return true;
+            return null; // null znači da je prijava uspješna
         }
 
         public void Odjavi() => TrenutniKorisnik = null;

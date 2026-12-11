@@ -110,5 +110,9 @@ namespace DentalCare.Mobile.Services
 
         public async Task<int> AzurirajTerminAsync(Termin termin)
             => await _db!.UpdateAsync(termin);
+
+        // DODANO: Brisanje termina
+        public async Task<int> ObrisiTerminAsync(Termin termin)
+            => await _db!.DeleteAsync(termin);
     }
 }

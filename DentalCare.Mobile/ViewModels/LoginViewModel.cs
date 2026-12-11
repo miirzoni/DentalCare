@@ -1,8 +1,8 @@
-﻿using DentalCare.Mobile.Services;
-using DentalCare.Mobile.Views;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using DentalCare.Mobile.Services;
+using DentalCare.Mobile.Views;
 
 namespace DentalCare.Mobile.ViewModels
 {
@@ -13,7 +13,6 @@ namespace DentalCare.Mobile.ViewModels
         public LoginViewModel(AuthService auth)
         {
             _auth = auth;
-            // Ovdje koristimo async lambdu da bi Command mogao čekati PrijaviAsync
             PrijaviCommand = new Command(async () => await Prijavi());
             IdiNaRegisterCommand = new Command(async () => await Shell.Current.GoToAsync("//RegisterPage"));
         }
@@ -43,12 +42,12 @@ namespace DentalCare.Mobile.ViewModels
                 return;
             }
 
-            // Ovdje pozivamo async verziju iz AuthService
-            bool uspjesno = await _auth.PrijaviAsync(Username, Lozinka);
+            // Sada dobijamo string? (null = uspjeh, poruka = greška)
+            string? greska = await _auth.PrijaviAsync(Username, Lozinka);
 
-            if (!uspjesno)
+            if (greska != null)
             {
-                await Application.Current.MainPage.DisplayAlert("Greška", "Pogrešno korisničko ime ili lozinka.", "OK");
+                await Application.Current.MainPage.DisplayAlert("Greška", greska, "OK");
                 return;
             }
 

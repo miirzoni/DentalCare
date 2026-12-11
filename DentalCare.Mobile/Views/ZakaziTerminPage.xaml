@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:DentalCare.Mobile.Views"
+    x:Class="DentalCare.Mobile.Views.ZakaziTerminPage"
+    BackgroundColor="#F5F8FA"
+    Title="Zakaži termin">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+
+        <Label Grid.Row="0" 
+               Text="Odaberite slobodan termin:" 
+               FontSize="16" 
+               FontAttributes="Bold" 
+               TextColor="#183E4C" 
+               Margin="0,0,0,15"/>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding SlobodniTermini}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd.MM.yyyy}'}" FontSize="16" FontAttributes="Bold" TextColor="#183E4C"/>
+                                <Label Text="{Binding DatumVrijeme, StringFormat='{0:HH:mm}'}" FontSize="14" TextColor="#087F8C"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1"
+                                    Text="Zakaži"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:ZakaziTerminPage}}, Path=BindingContext.ZakaziCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#087F8C"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    HeightRequest="40"
+                                    CornerRadius="10"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

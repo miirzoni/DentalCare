@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using DentalCare.Mobile.Models;
 using DentalCare.Mobile.Services;
-using DentalCare.Mobile.Views; // DODANO
+using DentalCare.Mobile.Views;
 
 namespace DentalCare.Mobile.ViewModels
 {
@@ -38,7 +38,6 @@ namespace DentalCare.Mobile.ViewModels
 
         private async Task DodajPacijenta()
         {
-            // ISPRAVLJENO: navigiraj na formu za dodavanje
             await Shell.Current.GoToAsync(nameof(DodajKorisnikaPage));
         }
 
@@ -57,8 +56,8 @@ namespace DentalCare.Mobile.ViewModels
 
         private async Task UrediPacijenta(Korisnik pacijent)
         {
-            // ISPRAVLJENO: navigiraj na formu za uređivanje (kasnije)
-            await Application.Current.MainPage.DisplayAlert("Info", "Uređivanje pacijenta – u izradi.", "OK");
+            // ISPRAVLJENO: navigiraj na formu za uređivanje s ID-em pacijenta
+            await Shell.Current.GoToAsync($"{nameof(UrediPacijentaPage)}?pacijentId={pacijent.Id}");
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

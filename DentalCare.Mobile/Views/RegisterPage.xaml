@@ -14,27 +14,27 @@
 
             <VerticalStackLayout Spacing="6">
                 <Label Text="Ime i prezime" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Placeholder="Unesite ime i prezime" BackgroundColor="White"/>
+                <Entry Text="{Binding ImePrezime}" Placeholder="Unesite ime i prezime" BackgroundColor="White"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="6">
                 <Label Text="Email adresa" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Placeholder="ime@email.com" Keyboard="Email" BackgroundColor="White"/>
+                <Entry Text="{Binding Email}" Placeholder="ime@email.com" Keyboard="Email" BackgroundColor="White"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="6">
                 <Label Text="Broj telefona" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Placeholder="06X XXX XXX" Keyboard="Telephone" BackgroundColor="White"/>
+                <Entry Text="{Binding Telefon}" Placeholder="06X XXX XXX" Keyboard="Telephone" BackgroundColor="White"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="6">
                 <Label Text="Lozinka" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Placeholder="Kreirajte lozinku" IsPassword="True" BackgroundColor="White"/>
+                <Entry Text="{Binding Lozinka}" Placeholder="Kreirajte lozinku" IsPassword="True" BackgroundColor="White"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="6">
                 <Label Text="Potvrdite lozinku" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Placeholder="Ponovite lozinku" IsPassword="True" BackgroundColor="White"/>
+                <Entry Text="{Binding PotvrdaLozinke}" Placeholder="Ponovite lozinku" IsPassword="True" BackgroundColor="White"/>
             </VerticalStackLayout>
 
             <Button Text="Registruj se"

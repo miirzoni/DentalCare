@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DentalCare.Mobile.Views.UrediPacijentaPage"
+    BackgroundColor="#F5F8FA"
+    Title="Uredi pacijenta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,30" Spacing="16">
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Ime i prezime" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
+                <Entry Text="{Binding ImePrezime}" BackgroundColor="White"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Email (korisničko ime)" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
+                <Entry Text="{Binding Email}" BackgroundColor="White"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Telefon" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
+                <Entry Text="{Binding Telefon}" BackgroundColor="White"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Status liječenja" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
+                <Picker ItemsSource="{Binding StatusiLijecenja}" SelectedItem="{Binding StatusLijecenja}" BackgroundColor="White"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Dijagnoza" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
+                <Editor Text="{Binding Dijagnoza}" HeightRequest="80" BackgroundColor="White"/>
+            </VerticalStackLayout>
+
+            <Button Text="Sačuvaj izmjene"
+                    Command="{Binding SacuvajCommand}"
+                    BackgroundColor="#087F8C"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="55"
+                    CornerRadius="14"
+                    Margin="0,10,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

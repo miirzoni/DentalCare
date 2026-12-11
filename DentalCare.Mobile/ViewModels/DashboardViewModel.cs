@@ -2,7 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using DentalCare.Mobile.Services;
-using DentalCare.Mobile.Views; // DODANO za nameof(PacijentiPage)
+using DentalCare.Mobile.Views;
 
 namespace DentalCare.Mobile.ViewModels
 {
@@ -23,11 +23,10 @@ namespace DentalCare.Mobile.ViewModels
             ProfilCommand = new Command(async () =>
                 await Application.Current.MainPage.DisplayAlert("Info", "Profil – u izradi.", "OK"));
 
-            // TerminiPage još ne postoji – ostavi poruku
+            // Termini (za admina)
             TerminiCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Termini – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(TerminiPage)));
 
-            // ISPRAVLJENO: PacijentiPage je sada ruta, ne ShellContent
             PacijentiCommand = new Command(async () =>
                 await Shell.Current.GoToAsync(nameof(PacijentiPage)));
 
@@ -37,14 +36,23 @@ namespace DentalCare.Mobile.ViewModels
             StatistikaCommand = new Command(async () =>
                 await Application.Current.MainPage.DisplayAlert("Info", "Statistika – u izradi.", "OK"));
 
+            // Moji termini 
             MojiTerminiCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Moji termini – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(MojiTerminiPage)));
 
+            // Zakaži termin (za pacijenta) - ISPRAVLJENO
             ZakaziTerminCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Zakaži termin – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(ZakaziTerminPage)));
 
             HistorijaCommand = new Command(async () =>
                 await Application.Current.MainPage.DisplayAlert("Info", "Historija – u izradi.", "OK"));
+
+            // Kreiraj termine (za admina)
+            KreirajTerminCommand = new Command(async () =>
+                await Shell.Current.GoToAsync(nameof(KreirajTerminPage)));
+
+            UslugeCommand = new Command(async () =>
+                await Application.Current.MainPage.DisplayAlert("Info", "Usluge – u izradi.", "OK"));
         }
 
         public string ImeKorisnika => _auth.TrenutniKorisnik?.ImePrezime ?? "Korisnik";
@@ -62,6 +70,8 @@ namespace DentalCare.Mobile.ViewModels
         public ICommand MojiTerminiCommand { get; }
         public ICommand ZakaziTerminCommand { get; }
         public ICommand HistorijaCommand { get; }
+        public ICommand KreirajTerminCommand { get; }
+        public ICommand UslugeCommand { get; }
 
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? name = null)
