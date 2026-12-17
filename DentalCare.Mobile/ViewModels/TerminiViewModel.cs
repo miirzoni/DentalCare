@@ -20,7 +20,7 @@ namespace DentalCare.Mobile.ViewModels
             DodijeliTerminCommand = new Command<Termin>(async (t) => await DodijeliTermin(t));
             ObrisiTerminCommand = new Command<Termin>(async (t) => await ObrisiTermin(t));
             OtkaziTerminCommand = new Command<Termin>(async (t) => await OtkaziTermin(t));
-            ZavrsiTerminCommand = new Command<Termin>(async (t) => await ZavrsiTermin(t)); // DODANO
+            ZavrsiTerminCommand = new Command<Termin>(async (t) => await ZavrsiTermin(t));
         }
 
         public ObservableCollection<Termin> Termini { get; } = new();
@@ -30,7 +30,7 @@ namespace DentalCare.Mobile.ViewModels
         public ICommand DodijeliTerminCommand { get; }
         public ICommand ObrisiTerminCommand { get; }
         public ICommand OtkaziTerminCommand { get; }
-        public ICommand ZavrsiTerminCommand { get; } // DODANO
+        public ICommand ZavrsiTerminCommand { get; }
 
         public async Task UcitajTermine()
         {
@@ -38,7 +38,6 @@ namespace DentalCare.Mobile.ViewModels
             var sviTermini = await _db.SviTerminiAsync();
             var sviKorisnici = await _db.SviKorisniciAsync();
 
-            // Popuni listu pacijenata za dodjelu (samo ako je admin)
             Pacijenti.Clear();
             if (_auth.TrenutniKorisnik?.Uloga != "Pacijent")
             {
@@ -47,7 +46,6 @@ namespace DentalCare.Mobile.ViewModels
                     Pacijenti.Add(p);
             }
 
-            // Poveži termine sa imenima pacijenata
             foreach (var t in sviTermini)
             {
                 if (t.PacijentId.HasValue)
@@ -127,7 +125,6 @@ namespace DentalCare.Mobile.ViewModels
             await UcitajTermine();
         }
 
-        // DODANO: Završavanje termina
         private async Task ZavrsiTermin(Termin termin)
         {
             if (termin.Status != "Zauzet")
@@ -136,17 +133,22 @@ namespace DentalCare.Mobile.ViewModels
                 return;
             }
 
-            bool potvrda = await Application.Current.MainPage.DisplayAlert(
-                "Završavanje",
-                $"Označiti termin {termin.DatumVrijeme:dd.MM.yyyy HH:mm} kao završen?",
-                "Da", "Ne");
+            string dijagnoza = await Application.Current.MainPage.DisplayPromptAsync(
+                "Završavanje termina",
+                "Unesite dijagnozu i opis intervencije:",
+                "Sačuvaj",
+                "Otkaži",
+                placeholder: "npr. Zub 6 izvađen, implant na zubu 4...",
+                maxLength: 500,
+                keyboard: Keyboard.Text);
 
-            if (!potvrda) return;
+            if (dijagnoza == null) return; // Korisnik je otkazao
 
             termin.Status = "Zavrsen";
+            termin.Dijagnoza = dijagnoza;
             await _db.AzurirajTerminAsync(termin);
 
-            await Application.Current.MainPage.DisplayAlert("Uspjeh", "Termin je označen kao završen.", "OK");
+            await Application.Current.MainPage.DisplayAlert("Uspjeh", "Termin je završen i dijagnoza je sačuvana.", "OK");
             await UcitajTermine();
         }
 

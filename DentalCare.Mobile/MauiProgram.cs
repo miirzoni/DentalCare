@@ -36,6 +36,11 @@ namespace DentalCare.Mobile
             builder.Services.AddTransient<TerminiViewModel>();
             builder.Services.AddTransient<ZakaziTerminViewModel>();
             builder.Services.AddTransient<MojiTerminiViewModel>(); // DODANO
+            builder.Services.AddTransient<HistorijaViewModel>();
+            builder.Services.AddTransient<ProfilViewModel>();
+            builder.Services.AddTransient<TretmaniViewModel>();
+            builder.Services.AddTransient<UslugeViewModel>();
+            builder.Services.AddTransient<StatistikaViewModel>();
 
             // Registracija stranica
             builder.Services.AddTransient<LoginPage>();
@@ -48,6 +53,12 @@ namespace DentalCare.Mobile
             builder.Services.AddTransient<TerminiPage>();
             builder.Services.AddTransient<ZakaziTerminPage>();
             builder.Services.AddTransient<MojiTerminiPage>(); // DODANO
+            builder.Services.AddTransient<HistorijaPage>();
+            builder.Services.AddTransient<ProfilPage>();
+            builder.Services.AddTransient<TretmaniPage>();
+            builder.Services.AddTransient<UslugePage>();
+            builder.Services.AddTransient<StatistikaPage>();
+
 
 #if DEBUG
             builder.Logging.AddDebug();

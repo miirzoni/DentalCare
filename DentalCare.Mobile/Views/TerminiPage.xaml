@@ -40,6 +40,9 @@
                                 <Label Text="{Binding ImePacijenta, StringFormat='Pacijent: {0}'}" 
                                        FontSize="12" TextColor="#82949D" 
                                        IsVisible="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}"/>
+                                <Label Text="{Binding Dijagnoza, StringFormat='Dijagnoza: {0}'}" 
+                                       FontSize="12" TextColor="#82949D" 
+                                       IsVisible="{Binding Dijagnoza, Converter={StaticResource IsStringNotEmptyConverter}}"/>
                             </VerticalStackLayout>
 
                             <!-- Dugme Dodijeli (samo za slobodne) -->

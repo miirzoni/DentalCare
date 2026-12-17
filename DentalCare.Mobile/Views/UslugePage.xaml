@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DentalCare.Mobile.Views.UslugePage"
+    BackgroundColor="#F5F8FA"
+    Title="Usluge">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+
+        <Label Grid.Row="0"
+               Text="Stomatološke usluge koje nudimo:"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="#183E4C"
+               Margin="0,0,0,15"/>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Usluge}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
+                        <Label Text="{Binding .}" FontSize="15" TextColor="#183E4C"/>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

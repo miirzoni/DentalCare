@@ -7,7 +7,7 @@
     BackgroundColor="#F5F8FA"
     Title="Pacijenti">
 
-    <Grid RowDefinitions="Auto,*" Padding="20">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20">
 
         <Button Grid.Row="0"
                 Text="+ Dodaj pacijenta"
@@ -19,7 +19,13 @@
                 CornerRadius="12"
                 Margin="0,0,0,15"/>
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Pacijenti}">
+        <SearchBar Grid.Row="1"
+                   Text="{Binding SearchText}"
+                   Placeholder="Pretraži po imenu ili emailu..."
+                   BackgroundColor="White"
+                   Margin="0,0,0,15"/>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Pacijenti}">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border BackgroundColor="White"

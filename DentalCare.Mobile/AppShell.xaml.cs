@@ -16,6 +16,11 @@ namespace DentalCare.Mobile
             Routing.RegisterRoute(nameof(TerminiPage), typeof(TerminiPage));
             Routing.RegisterRoute(nameof(ZakaziTerminPage), typeof(ZakaziTerminPage)); // DODANO
             Routing.RegisterRoute(nameof(MojiTerminiPage), typeof(MojiTerminiPage));
+            Routing.RegisterRoute(nameof(HistorijaPage), typeof(HistorijaPage));
+            Routing.RegisterRoute(nameof(ProfilPage), typeof(ProfilPage));
+            Routing.RegisterRoute(nameof(TretmaniPage), typeof(TretmaniPage));
+            Routing.RegisterRoute(nameof(UslugePage), typeof(UslugePage));
+            Routing.RegisterRoute(nameof(StatistikaPage), typeof(StatistikaPage));
         }
     }
 }

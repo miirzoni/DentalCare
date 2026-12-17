@@ -9,10 +9,12 @@ namespace DentalCare.Mobile.ViewModels
     public class DashboardViewModel : INotifyPropertyChanged
     {
         private readonly AuthService _auth;
+        private readonly DatabaseService _db;
 
-        public DashboardViewModel(AuthService auth)
+        public DashboardViewModel(AuthService auth, DatabaseService db)
         {
             _auth = auth;
+            _db = db;
 
             OdjaviCommand = new Command(async () =>
             {
@@ -21,9 +23,8 @@ namespace DentalCare.Mobile.ViewModels
             });
 
             ProfilCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Profil – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(ProfilPage)));
 
-            // Termini (za admina)
             TerminiCommand = new Command(async () =>
                 await Shell.Current.GoToAsync(nameof(TerminiPage)));
 
@@ -31,28 +32,28 @@ namespace DentalCare.Mobile.ViewModels
                 await Shell.Current.GoToAsync(nameof(PacijentiPage)));
 
             TretmaniCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Tretmani – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(TretmaniPage)));
 
             StatistikaCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Statistika – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(StatistikaPage)));
 
-            // Moji termini 
             MojiTerminiCommand = new Command(async () =>
                 await Shell.Current.GoToAsync(nameof(MojiTerminiPage)));
 
-            // Zakaži termin (za pacijenta) - ISPRAVLJENO
             ZakaziTerminCommand = new Command(async () =>
                 await Shell.Current.GoToAsync(nameof(ZakaziTerminPage)));
 
             HistorijaCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Historija – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(HistorijaPage)));
 
-            // Kreiraj termine (za admina)
             KreirajTerminCommand = new Command(async () =>
                 await Shell.Current.GoToAsync(nameof(KreirajTerminPage)));
 
             UslugeCommand = new Command(async () =>
-                await Application.Current.MainPage.DisplayAlert("Info", "Usluge – u izradi.", "OK"));
+                await Shell.Current.GoToAsync(nameof(UslugePage)));
+
+            // Učitaj podsjetnike u pozadini
+            Task.Run(async () => await UcitajPodsjetnike());
         }
 
         public string ImeKorisnika => _auth.TrenutniKorisnik?.ImePrezime ?? "Korisnik";
@@ -60,6 +61,33 @@ namespace DentalCare.Mobile.ViewModels
 
         public bool JeAdmin => Uloga == "Stomatolog" || Uloga == "Zubotehnicar";
         public bool JePacijent => Uloga == "Pacijent";
+
+        private string _podsjetnikAdmin = string.Empty;
+        public string PodsjetnikAdmin
+        {
+            get => _podsjetnikAdmin;
+            set
+            {
+                _podsjetnikAdmin = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(PrikaziPodsjetnikAdmin));
+            }
+        }
+
+        private string _podsjetnikPacijent = string.Empty;
+        public string PodsjetnikPacijent
+        {
+            get => _podsjetnikPacijent;
+            set
+            {
+                _podsjetnikPacijent = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(PrikaziPodsjetnikPacijent));
+            }
+        }
+
+        public bool PrikaziPodsjetnikAdmin => !string.IsNullOrWhiteSpace(PodsjetnikAdmin);
+        public bool PrikaziPodsjetnikPacijent => !string.IsNullOrWhiteSpace(PodsjetnikPacijent);
 
         public ICommand OdjaviCommand { get; }
         public ICommand ProfilCommand { get; }
@@ -72,6 +100,36 @@ namespace DentalCare.Mobile.ViewModels
         public ICommand HistorijaCommand { get; }
         public ICommand KreirajTerminCommand { get; }
         public ICommand UslugeCommand { get; }
+
+        private async Task UcitajPodsjetnike()
+        {
+            if (_auth.TrenutniKorisnik == null) return;
+
+            var sviTermini = await _db.SviTerminiAsync();
+            var danas = DateTime.Today;
+
+            if (JeAdmin)
+            {
+                // Admin – broj zauzetih termina danas
+                var danasnji = sviTermini
+                    .Where(t => t.DatumVrijeme.Date == danas && t.Status == "Zauzet")
+                    .ToList();
+
+                if (danasnji.Count > 0)
+                    PodsjetnikAdmin = $"📅 Danas imate {danasnji.Count} termin(a).";
+            }
+            else if (JePacijent)
+            {
+                // Pacijent – ima li termin danas
+                var mojDanasnji = sviTermini
+                    .FirstOrDefault(t => t.DatumVrijeme.Date == danas
+                                      && t.PacijentId == _auth.TrenutniKorisnik.Id
+                                      && t.Status == "Zauzet");
+
+                if (mojDanasnji != null)
+                    PodsjetnikPacijent = $"🦷 Imate termin danas u {mojDanasnji.DatumVrijeme:HH:mm}!";
+            }
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? name = null)

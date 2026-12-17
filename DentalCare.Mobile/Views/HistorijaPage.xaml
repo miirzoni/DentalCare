@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:DentalCare.Mobile.Views"
+    xmlns:converters="clr-namespace:DentalCare.Mobile.Converters"
+    x:Class="DentalCare.Mobile.Views.HistorijaPage"
+    BackgroundColor="#F5F8FA"
+    Title="Historija posjeta">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:IsStringNotEmptyConverter x:Key="IsStringNotEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+
+        <Label Grid.Row="0"
+               Text="{Binding Naslov}"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="#183E4C"
+               Margin="0,0,0,15"/>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding ZavrseniTermini}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="16" FontAttributes="Bold" TextColor="#183E4C"/>
+                            <Label Text="{Binding ImePacijenta, StringFormat='Pacijent: {0}'}" 
+                                   FontSize="13" TextColor="#087F8C" FontAttributes="Bold"
+                                   IsVisible="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}"/>
+                            <Label Text="{Binding Dijagnoza, StringFormat='Dijagnoza: {0}'}" 
+                                   FontSize="13" TextColor="#82949D"
+                                   IsVisible="{Binding Dijagnoza, Converter={StaticResource IsStringNotEmptyConverter}}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

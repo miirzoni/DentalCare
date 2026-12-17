@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DentalCare.Mobile.Views.StatistikaPage"
+    BackgroundColor="#F5F8FA"
+    Title="Statistika">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,30" Spacing="16">
+
+            <Label Text="Odaberite period:" FontSize="14" FontAttributes="Bold" TextColor="#183E4C"/>
+
+            <Picker ItemsSource="{Binding Periodi}"
+                    SelectedItem="{Binding OdabraniPeriod}"
+                    BackgroundColor="White"/>
+
+            <!-- Danas -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12" RowSpacing="12"
+                  IsVisible="{Binding PrikaziDanas}">
+
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="20" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                        <Label Text="📅" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DanasnjiTermini}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Termina danas" FontSize="12" TextColor="#C8F4F1" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="20" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                        <Label Text="👥" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DanasnjiPacijenti}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Pacijenata danas" FontSize="12" TextColor="#C8F4F1" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="20" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                        <Label Text="✅" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DanasnjiZavrseni}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Završenih danas" FontSize="12" TextColor="#C8F4F1" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="20" HeightRequest="120">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                        <Label Text="🕒" FontSize="30" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DanasnjiSlobodni}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Slobodnih danas" FontSize="12" TextColor="#C8F4F1" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Zadnjih 7 dana -->
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding PrikaziZadnjih7}">
+                <Label Text="Statistika po danima (zadnjih 7 dana):" FontSize="14" FontAttributes="Bold" TextColor="#183E4C"/>
+
+                <CollectionView ItemsSource="{Binding Zadnjih7Dana}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding DatumStr}" FontSize="14" FontAttributes="Bold" TextColor="#183E4C"/>
+                                        <Label Text="{Binding Termini, StringFormat='{0} termina'}" FontSize="12" TextColor="#82949D"/>
+                                    </VerticalStackLayout>
+
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="12" VerticalOptions="Center">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="✅" FontSize="16" HorizontalOptions="Center"/>
+                                            <Label Text="{Binding Zavrseni}" FontSize="14" FontAttributes="Bold" TextColor="#087F8C" HorizontalOptions="Center"/>
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="👥" FontSize="16" HorizontalOptions="Center"/>
+                                            <Label Text="{Binding Pacijenti}" FontSize="14" FontAttributes="Bold" TextColor="#087F8C" HorizontalOptions="Center"/>
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="🕒" FontSize="16" HorizontalOptions="Center"/>
+                                            <Label Text="{Binding Slobodni}" FontSize="14" FontAttributes="Bold" TextColor="#087F8C" HorizontalOptions="Center"/>
+                                        </VerticalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

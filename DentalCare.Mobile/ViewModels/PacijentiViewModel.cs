@@ -11,6 +11,7 @@ namespace DentalCare.Mobile.ViewModels
     public class PacijentiViewModel : INotifyPropertyChanged
     {
         private readonly DatabaseService _db;
+        private List<Korisnik> _sviPacijenti = new();
 
         public PacijentiViewModel(DatabaseService db)
         {
@@ -28,11 +29,37 @@ namespace DentalCare.Mobile.ViewModels
         public ICommand ObrisiPacijentaCommand { get; }
         public ICommand UrediPacijentaCommand { get; }
 
+        private string _searchText = string.Empty;
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                _searchText = value;
+                OnPropertyChanged();
+                Filtriraj();
+            }
+        }
+
         public async Task UcitajPacijente()
         {
-            Pacijenti.Clear();
+            _sviPacijenti.Clear();
             var lista = await _db.SviPacijentiAsync();
-            foreach (var p in lista)
+            _sviPacijenti.AddRange(lista);
+            Filtriraj();
+        }
+
+        private void Filtriraj()
+        {
+            Pacijenti.Clear();
+            var filtrirani = string.IsNullOrWhiteSpace(SearchText)
+                ? _sviPacijenti
+                : _sviPacijenti.Where(p =>
+                    p.ImePrezime.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                    p.Email.Contains(SearchText, StringComparison.OrdinalIgnoreCase))
+                  .ToList();
+
+            foreach (var p in filtrirani)
                 Pacijenti.Add(p);
         }
 
@@ -51,12 +78,12 @@ namespace DentalCare.Mobile.ViewModels
             if (!potvrda) return;
 
             await _db.ObrisiKorisnikaAsync(pacijent);
-            Pacijenti.Remove(pacijent);
+            _sviPacijenti.Remove(pacijent);
+            Filtriraj();
         }
 
         private async Task UrediPacijenta(Korisnik pacijent)
         {
-            // ISPRAVLJENO: navigiraj na formu za uređivanje s ID-em pacijenta
             await Shell.Current.GoToAsync($"{nameof(UrediPacijentaPage)}?pacijentId={pacijent.Id}");
         }
 
