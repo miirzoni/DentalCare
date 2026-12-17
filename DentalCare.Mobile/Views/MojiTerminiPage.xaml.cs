@@ -9,6 +9,7 @@ public partial class MojiTerminiPage : ContentPage
     public MojiTerminiPage(MojiTerminiViewModel vm)
     {
         InitializeComponent();
+
         BindingContext = vm;
         _vm = vm;
     }
@@ -16,6 +17,12 @@ public partial class MojiTerminiPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
         await _vm.UcitajMojeTermine();
+    }
+
+    private async void Nazad_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
     }
 }

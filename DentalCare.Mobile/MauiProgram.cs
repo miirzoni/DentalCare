@@ -10,6 +10,7 @@ namespace DentalCare.Mobile
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
@@ -18,14 +19,40 @@ namespace DentalCare.Mobile
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            // Putanja do baze
-            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "dentalcare.db3");
+            // =====================================
+            // PRILAGODJAVANJE ANDROID KONTROLA
+            // =====================================
 
-            // Registracija servisa
-            builder.Services.AddSingleton(new DatabaseService(dbPath));
+#if ANDROID
+            Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping(
+                "DentalCareEntry", (handler, view) =>
+                {
+                    handler.PlatformView.BackgroundTintList =
+                        Android.Content.Res.ColorStateList.ValueOf(
+                            Android.Graphics.Color.Transparent);
+                });
+#endif
+
+            // Putanja do lokalne SQLite baze
+            var dbPath = Path.Combine(
+                FileSystem.AppDataDirectory,
+                "dentalcare.db3");
+
+            // =====================================
+            // REGISTRACIJA SERVISA
+            // =====================================
+
+            builder.Services.AddSingleton(
+                new DatabaseService(dbPath));
+
+            builder.Services.AddSingleton<PasswordService>();
+
             builder.Services.AddSingleton<AuthService>();
 
-            // Registracija ViewModela
+            // =====================================
+            // REGISTRACIJA VIEWMODELA
+            // =====================================
+
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<RegisterViewModel>();
             builder.Services.AddTransient<DashboardViewModel>();
@@ -35,14 +62,17 @@ namespace DentalCare.Mobile
             builder.Services.AddTransient<KreirajTerminViewModel>();
             builder.Services.AddTransient<TerminiViewModel>();
             builder.Services.AddTransient<ZakaziTerminViewModel>();
-            builder.Services.AddTransient<MojiTerminiViewModel>(); // DODANO
+            builder.Services.AddTransient<MojiTerminiViewModel>();
             builder.Services.AddTransient<HistorijaViewModel>();
             builder.Services.AddTransient<ProfilViewModel>();
             builder.Services.AddTransient<TretmaniViewModel>();
             builder.Services.AddTransient<UslugeViewModel>();
             builder.Services.AddTransient<StatistikaViewModel>();
 
-            // Registracija stranica
+            // =====================================
+            // REGISTRACIJA STRANICA
+            // =====================================
+
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
             builder.Services.AddTransient<DashboardPage>();
@@ -52,13 +82,12 @@ namespace DentalCare.Mobile
             builder.Services.AddTransient<KreirajTerminPage>();
             builder.Services.AddTransient<TerminiPage>();
             builder.Services.AddTransient<ZakaziTerminPage>();
-            builder.Services.AddTransient<MojiTerminiPage>(); // DODANO
+            builder.Services.AddTransient<MojiTerminiPage>();
             builder.Services.AddTransient<HistorijaPage>();
             builder.Services.AddTransient<ProfilPage>();
             builder.Services.AddTransient<TretmaniPage>();
             builder.Services.AddTransient<UslugePage>();
             builder.Services.AddTransient<StatistikaPage>();
-
 
 #if DEBUG
             builder.Logging.AddDebug();

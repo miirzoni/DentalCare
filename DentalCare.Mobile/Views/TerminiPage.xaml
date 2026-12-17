@@ -5,81 +5,983 @@
     xmlns:local="clr-namespace:DentalCare.Mobile.Views"
     xmlns:converters="clr-namespace:DentalCare.Mobile.Converters"
     x:Class="DentalCare.Mobile.Views.TerminiPage"
-    BackgroundColor="#F5F8FA"
+    BackgroundColor="#087F8C"
+    SafeAreaEdges="None"
+    Shell.NavBarIsVisible="False"
     Title="Termini">
 
     <ContentPage.Resources>
+
         <ResourceDictionary>
-            <converters:StatusToBoolConverter x:Key="StatusToBoolConverter" />
-            <converters:IsStringNotEmptyConverter x:Key="IsStringNotEmptyConverter" />
+
+            <converters:StatusToBoolConverter
+                x:Key="StatusToBoolConverter"/>
+
+            <converters:IsStringNotEmptyConverter
+                x:Key="IsStringNotEmptyConverter"/>
+
+            <!-- STILOVI -->
+
+            <Style x:Key="AppointmentCard" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="Stroke" Value="#E2EAED"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 18"/>
+                <Setter Property="Padding" Value="16"/>
+            </Style>
+
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="19"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="TextColor" Value="#183E4C"/>
+            </Style>
+
+            <Style x:Key="SecondaryText" TargetType="Label">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="TextColor" Value="#647D89"/>
+            </Style>
+
+            <Style x:Key="FilterButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="TextColor" Value="#647D89"/>
+                <Setter Property="BorderColor" Value="#E2EAED"/>
+                <Setter Property="BorderWidth" Value="1"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="Padding" Value="8,0"/>
+            </Style>
+
+            <Style x:Key="ActionButton" TargetType="Button">
+                <Setter Property="HeightRequest" Value="46"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="Padding" Value="8,0"/>
+            </Style>
+
+            <Style x:Key="CounterNumber" TargetType="Label">
+                <Setter Property="FontSize" Value="24"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="CounterLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            </Style>
+
         </ResourceDictionary>
+
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*" Padding="20">
+    <Grid SafeAreaEdges="Container"
+          BackgroundColor="#087F8C">
 
-        <Button Grid.Row="0"
-                Text="Osvježi listu"
-                Command="{Binding UcitajTermineCommand}"
-                BackgroundColor="#087F8C"
-                TextColor="White"
-                FontAttributes="Bold"
-                HeightRequest="45"
-                CornerRadius="12"
-                Margin="0,0,0,15"/>
+        <Grid RowDefinitions="Auto,*"
+              BackgroundColor="#F5F8FA">
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Termini}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
-                        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+            <!-- ================================== -->
+            <!-- ZAGLAVLJE                          -->
+            <!-- ================================== -->
 
-                            <!-- Podaci o terminu -->
-                            <VerticalStackLayout Grid.Column="0" Spacing="4">
-                                <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="16" FontAttributes="Bold" TextColor="#183E4C"/>
-                                <Label Text="{Binding Status}" FontSize="13" TextColor="#087F8C" FontAttributes="Bold"/>
-                                <Label Text="{Binding ImePacijenta, StringFormat='Pacijent: {0}'}" 
-                                       FontSize="12" TextColor="#82949D" 
-                                       IsVisible="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}"/>
-                                <Label Text="{Binding Dijagnoza, StringFormat='Dijagnoza: {0}'}" 
-                                       FontSize="12" TextColor="#82949D" 
-                                       IsVisible="{Binding Dijagnoza, Converter={StaticResource IsStringNotEmptyConverter}}"/>
+            <Border Grid.Row="0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,0,28,28"
+                    Padding="20,12,20,26">
+
+                <Border.Background>
+
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+
+                        <GradientStop Color="#087F8C"
+                                      Offset="0"/>
+
+                        <GradientStop Color="#075E69"
+                                      Offset="1"/>
+
+                    </LinearGradientBrush>
+
+                </Border.Background>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- NAVIGACIJA -->
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+
+                        <Border BackgroundColor="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                WidthRequest="44"
+                                HeightRequest="44">
+
+                            <ImageButton Source="arrow_left.png"
+                                         BackgroundColor="Transparent"
+                                         Padding="12"
+                                         SemanticProperties.Description="Povratak na prethodnu stranicu"
+                                         Clicked="Nazad_Clicked"/>
+
+                        </Border>
+
+                        <Label Grid.Column="1"
+                               Text="DentalCare"
+                               FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="#D0F1F2"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <!-- NASLOV -->
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Spacing="7"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Termini"
+                                   FontSize="28"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"/>
+
+                            <Label Text="Pregled i upravljanje terminima ordinacije"
+                                   FontSize="13"
+                                   TextColor="#D0F1F2"
+                                   LineBreakMode="WordWrap"/>
+
+                        </VerticalStackLayout>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                WidthRequest="60"
+                                HeightRequest="60"
+                                VerticalOptions="Center">
+
+                            <Image Source="calendar.png"
+                                   WidthRequest="32"
+                                   HeightRequest="32"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- ================================== -->
+            <!-- LISTA TERMINA                      -->
+            <!-- ================================== -->
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Termini}"
+                            SelectionMode="None"
+                            ItemSizingStrategy="MeasureAllItems">
+
+                <CollectionView.ItemsLayout>
+
+                    <LinearItemsLayout Orientation="Vertical"
+                                       ItemSpacing="12"/>
+
+                </CollectionView.ItemsLayout>
+
+                <!-- ================================== -->
+                <!-- STATISTIKA I FILTERI               -->
+                <!-- ================================== -->
+
+                <CollectionView.Header>
+
+                    <VerticalStackLayout Padding="20,20,20,16"
+                                         Spacing="20">
+
+                        <!-- STATISTICKA KARTICA -->
+
+                        <Border Style="{StaticResource AppointmentCard}">
+
+                            <VerticalStackLayout Spacing="18">
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="12">
+
+                                    <Border BackgroundColor="#E7F6F5"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 14"
+                                            WidthRequest="52"
+                                            HeightRequest="52"
+                                            VerticalOptions="Center">
+
+                                        <Image Source="calendar.png"
+                                               WidthRequest="28"
+                                               HeightRequest="28"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="3">
+
+                                        <Label Text="{Binding UkupnoTermina}"
+                                               FontSize="32"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#087F8C"/>
+
+                                        <Label Text="Ukupno termina"
+                                               FontSize="13"
+                                               TextColor="#647D89"/>
+
+                                    </VerticalStackLayout>
+
+                                    <Button Grid.Column="2"
+                                            Text="Osvježi"
+                                            Command="{Binding UcitajTermineCommand}"
+                                            BackgroundColor="#E7F6F5"
+                                            TextColor="#087F8C"
+                                            FontFamily="OpenSansSemibold"
+                                            FontSize="12"
+                                            CornerRadius="10"
+                                            HeightRequest="40"
+                                            Padding="12,0"
+                                            VerticalOptions="Center"/>
+
+                                </Grid>
+
+                                <BoxView Color="#E2EAED"
+                                         HeightRequest="1"/>
+
+                                <!-- BROJ TERMINA PO STATUSU -->
+
+                                <Grid ColumnDefinitions="*,*,*"
+                                      ColumnSpacing="8">
+
+                                    <!-- SLOBODNI -->
+
+                                    <Border BackgroundColor="#E7F6F5"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,12">
+
+                                        <VerticalStackLayout Spacing="5">
+
+                                            <Label Text="{Binding SlobodniTermini}"
+                                                   Style="{StaticResource CounterNumber}"
+                                                   TextColor="#087F8C"/>
+
+                                            <Label Text="Slobodni"
+                                                   Style="{StaticResource CounterLabel}"
+                                                   TextColor="#087F8C"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                    <!-- ZAUZETI -->
+
+                                    <Border Grid.Column="1"
+                                            BackgroundColor="#FFF4DF"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,12">
+
+                                        <VerticalStackLayout Spacing="5">
+
+                                            <Label Text="{Binding ZauzetiTermini}"
+                                                   Style="{StaticResource CounterNumber}"
+                                                   TextColor="#A66B12"/>
+
+                                            <Label Text="Zauzeti"
+                                                   Style="{StaticResource CounterLabel}"
+                                                   TextColor="#A66B12"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                    <!-- ZAVRSENI -->
+
+                                    <Border Grid.Column="2"
+                                            BackgroundColor="#E8F5E9"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,12">
+
+                                        <VerticalStackLayout Spacing="5">
+
+                                            <Label Text="{Binding ZavrseniTermini}"
+                                                   Style="{StaticResource CounterNumber}"
+                                                   TextColor="#388E3C"/>
+
+                                            <Label Text="Završeni"
+                                                   Style="{StaticResource CounterLabel}"
+                                                   TextColor="#388E3C"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                </Grid>
+
                             </VerticalStackLayout>
 
-                            <!-- Dugme Dodijeli (samo za slobodne) -->
-                            <Button Grid.Column="1"
-                                    Text="Dodijeli"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.DodijeliTerminCommand}"
-                                    CommandParameter="{Binding .}"
-                                    IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}}"
-                                    BackgroundColor="#087F8C" TextColor="White" FontSize="12" HeightRequest="35" CornerRadius="8"/>
+                        </Border>
 
-                            <!-- Dugme Otkaži (samo za zauzete) -->
-                            <Button Grid.Column="2"
-                                    Text="Otkaži"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.OtkaziTerminCommand}"
-                                    CommandParameter="{Binding .}"
-                                    IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}, ConverterParameter=Zauzet}"
-                                    BackgroundColor="#FDECEC" TextColor="#D9534F" FontSize="12" HeightRequest="35" CornerRadius="8"/>
+                        <!-- ================================== -->
+                        <!-- FILTERI                            -->
+                        <!-- ================================== -->
 
-                            <!-- Dugme Završi (samo za zauzete) -->
-                            <Button Grid.Column="3"
-                                    Text="✅ Završi"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.ZavrsiTerminCommand}"
-                                    CommandParameter="{Binding .}"
-                                    IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}, ConverterParameter=Zauzet}"
-                                    BackgroundColor="#E7F6F5" TextColor="#087F8C" FontSize="12" HeightRequest="35" CornerRadius="8"/>
+                        <VerticalStackLayout Spacing="12">
 
-                            <!-- Dugme Obriši (samo za slobodne) -->
-                            <Button Grid.Column="4"
-                                    Text="🗑"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.ObrisiTerminCommand}"
-                                    CommandParameter="{Binding .}"
-                                    IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}}"
-                                    BackgroundColor="Transparent" FontSize="20"/>
+                            <Label Text="Filtriraj termine"
+                                   Style="{StaticResource SectionTitle}"/>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="10"
+                                  RowSpacing="10">
+
+                                <!-- SVI TERMINI -->
+
+                                <Button Grid.Row="0"
+                                        Grid.Column="0"
+                                        Text="Svi termini"
+                                        Style="{StaticResource FilterButton}"
+                                        Command="{Binding OdaberiFilterCommand}"
+                                        CommandParameter="Svi">
+
+                                    <Button.Triggers>
+
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding FilterSvi}"
+                                                     Value="True">
+
+                                            <Setter Property="BackgroundColor"
+                                                    Value="#087F8C"/>
+
+                                            <Setter Property="TextColor"
+                                                    Value="White"/>
+
+                                            <Setter Property="BorderColor"
+                                                    Value="#087F8C"/>
+
+                                        </DataTrigger>
+
+                                    </Button.Triggers>
+
+                                </Button>
+
+                                <!-- SLOBODNI -->
+
+                                <Button Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="Slobodni"
+                                        Style="{StaticResource FilterButton}"
+                                        Command="{Binding OdaberiFilterCommand}"
+                                        CommandParameter="Slobodan">
+
+                                    <Button.Triggers>
+
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding FilterSlobodni}"
+                                                     Value="True">
+
+                                            <Setter Property="BackgroundColor"
+                                                    Value="#087F8C"/>
+
+                                            <Setter Property="TextColor"
+                                                    Value="White"/>
+
+                                            <Setter Property="BorderColor"
+                                                    Value="#087F8C"/>
+
+                                        </DataTrigger>
+
+                                    </Button.Triggers>
+
+                                </Button>
+
+                                <!-- ZAUZETI -->
+
+                                <Button Grid.Row="1"
+                                        Grid.Column="0"
+                                        Text="Zauzeti"
+                                        Style="{StaticResource FilterButton}"
+                                        Command="{Binding OdaberiFilterCommand}"
+                                        CommandParameter="Zauzet">
+
+                                    <Button.Triggers>
+
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding FilterZauzeti}"
+                                                     Value="True">
+
+                                            <Setter Property="BackgroundColor"
+                                                    Value="#087F8C"/>
+
+                                            <Setter Property="TextColor"
+                                                    Value="White"/>
+
+                                            <Setter Property="BorderColor"
+                                                    Value="#087F8C"/>
+
+                                        </DataTrigger>
+
+                                    </Button.Triggers>
+
+                                </Button>
+
+                                <!-- ZAVRSENI -->
+
+                                <Button Grid.Row="1"
+                                        Grid.Column="1"
+                                        Text="Završeni"
+                                        Style="{StaticResource FilterButton}"
+                                        Command="{Binding OdaberiFilterCommand}"
+                                        CommandParameter="Zavrsen">
+
+                                    <Button.Triggers>
+
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding FilterZavrseni}"
+                                                     Value="True">
+
+                                            <Setter Property="BackgroundColor"
+                                                    Value="#087F8C"/>
+
+                                            <Setter Property="TextColor"
+                                                    Value="White"/>
+
+                                            <Setter Property="BorderColor"
+                                                    Value="#087F8C"/>
+
+                                        </DataTrigger>
+
+                                    </Button.Triggers>
+
+                                </Button>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                        <!-- NASLOV LISTE -->
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+
+                            <Label Text="Lista termina"
+                                   Style="{StaticResource SectionTitle}"
+                                   VerticalOptions="Center"/>
+
+                            <Border Grid.Column="1"
+                                    BackgroundColor="#E7F6F5"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="10,6">
+
+                                <Label Text="{Binding BrojRezultata, StringFormat='{0} termina'}"
+                                       FontSize="11"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"/>
+
+                            </Border>
+
                         </Grid>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+
+                        <!-- PRAZNO STANJE -->
+
+                        <Border Style="{StaticResource AppointmentCard}"
+                                Padding="24"
+                                IsVisible="{Binding NemaTermina}">
+
+                            <VerticalStackLayout Spacing="14">
+
+                                <Border BackgroundColor="#E7F6F5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 36"
+                                        WidthRequest="72"
+                                        HeightRequest="72"
+                                        HorizontalOptions="Center">
+
+                                    <Image Source="calendar.png"
+                                           WidthRequest="34"
+                                           HeightRequest="34"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Label Text="{Binding NaslovPraznogStanja}"
+                                       FontSize="17"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#183E4C"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label Text="{Binding PorukaPraznogStanja}"
+                                       FontSize="13"
+                                       TextColor="#647D89"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap"/>
+
+                                <Button Text="Prikaži sve termine"
+                                        BackgroundColor="#E7F6F5"
+                                        TextColor="#087F8C"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="13"
+                                        CornerRadius="12"
+                                        HeightRequest="44"
+                                        Command="{Binding OdaberiFilterCommand}"
+                                        CommandParameter="Svi">
+
+                                    <Button.Triggers>
+
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding FilterSvi}"
+                                                     Value="True">
+
+                                            <Setter Property="IsVisible"
+                                                    Value="False"/>
+
+                                        </DataTrigger>
+
+                                    </Button.Triggers>
+
+                                </Button>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </CollectionView.Header>
+
+                <!-- ================================== -->
+                <!-- KARTICA TERMINA                    -->
+                <!-- ================================== -->
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Border Style="{StaticResource AppointmentCard}"
+                                Margin="20,0">
+
+                            <VerticalStackLayout Spacing="14">
+
+                                <!-- DATUM, VRIJEME I STATUS -->
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="12">
+
+                                    <!-- DATUMSKA KARTICA -->
+
+                                    <Border BackgroundColor="#E7F6F5"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 14"
+                                            WidthRequest="62"
+                                            HeightRequest="66"
+                                            VerticalOptions="Center">
+
+                                        <VerticalStackLayout Spacing="1"
+                                                             VerticalOptions="Center">
+
+                                            <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd}'}"
+                                                   FontSize="25"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="#087F8C"
+                                                   HorizontalTextAlignment="Center"/>
+
+                                            <Label Text="{Binding DatumVrijeme, StringFormat='{0:MM.yyyy.}'}"
+                                                   FontSize="10"
+                                                   TextColor="#087F8C"
+                                                   HorizontalTextAlignment="Center"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                    <!-- VRIJEME -->
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="5"
+                                                         VerticalOptions="Center">
+
+                                        <Label Text="{Binding DatumVrijeme, StringFormat='{0:HH:mm} h'}"
+                                               FontSize="21"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#183E4C"/>
+
+                                        <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd.MM.yyyy.}'}"
+                                               FontSize="12"
+                                               TextColor="#647D89"/>
+
+                                    </VerticalStackLayout>
+
+                                    <!-- STATUSNA OZNAKA -->
+
+                                    <Border Grid.Column="2"
+                                            BackgroundColor="#F0F4F6"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 9"
+                                            Padding="10,7"
+                                            VerticalOptions="Start">
+
+                                        <Border.Triggers>
+
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding Status}"
+                                                         Value="Slobodan">
+
+                                                <Setter Property="BackgroundColor"
+                                                        Value="#E7F6F5"/>
+
+                                            </DataTrigger>
+
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding Status}"
+                                                         Value="Zauzet">
+
+                                                <Setter Property="BackgroundColor"
+                                                        Value="#FFF4DF"/>
+
+                                            </DataTrigger>
+
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding Status}"
+                                                         Value="Zavrsen">
+
+                                                <Setter Property="BackgroundColor"
+                                                        Value="#E8F5E9"/>
+
+                                            </DataTrigger>
+
+                                        </Border.Triggers>
+
+                                        <Label Text="{Binding Status}"
+                                               FontSize="11"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#647D89">
+
+                                            <Label.Triggers>
+
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding Status}"
+                                                             Value="Slobodan">
+
+                                                    <Setter Property="TextColor"
+                                                            Value="#087F8C"/>
+
+                                                </DataTrigger>
+
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding Status}"
+                                                             Value="Zauzet">
+
+                                                    <Setter Property="TextColor"
+                                                            Value="#A66B12"/>
+
+                                                </DataTrigger>
+
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding Status}"
+                                                             Value="Zavrsen">
+
+                                                    <Setter Property="Text"
+                                                            Value="Završen"/>
+
+                                                    <Setter Property="TextColor"
+                                                            Value="#388E3C"/>
+
+                                                </DataTrigger>
+
+                                            </Label.Triggers>
+
+                                        </Label>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <BoxView Color="#E2EAED"
+                                         HeightRequest="1"/>
+
+                                <!-- ================================== -->
+                                <!-- PODACI O PACIJENTU                 -->
+                                <!-- ================================== -->
+
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="12">
+
+                                    <Border BackgroundColor="#F0F4F6"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            WidthRequest="42"
+                                            HeightRequest="42">
+
+                                        <Image Source="user.png"
+                                               WidthRequest="23"
+                                               HeightRequest="23"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="4"
+                                                         VerticalOptions="Center">
+
+                                        <Label Text="Pacijent"
+                                               Style="{StaticResource SecondaryText}"/>
+
+                                        <Label Text="{Binding ImePacijenta}"
+                                               FontSize="15"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#183E4C"
+                                               LineBreakMode="WordWrap"
+                                               IsVisible="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}"/>
+
+                                        <Label Text="Nije dodijeljen"
+                                               FontSize="14"
+                                               TextColor="#647D89"
+                                               IsVisible="False">
+
+                                            <Label.Triggers>
+
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding Status}"
+                                                             Value="Slobodan">
+
+                                                    <Setter Property="IsVisible"
+                                                            Value="True"/>
+
+                                                </DataTrigger>
+
+                                            </Label.Triggers>
+
+                                        </Label>
+
+                                        <Label Text="Podaci pacijenta nisu dostupni"
+                                               FontSize="13"
+                                               TextColor="#647D89"
+                                               IsVisible="False">
+
+                                            <Label.Triggers>
+
+                                                <MultiTrigger TargetType="Label">
+
+                                                    <MultiTrigger.Conditions>
+
+                                                        <BindingCondition
+                                                            Binding="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                                            Value="False"/>
+
+                                                        <BindingCondition
+                                                            Binding="{Binding Status}"
+                                                            Value="Zauzet"/>
+
+                                                    </MultiTrigger.Conditions>
+
+                                                    <Setter Property="IsVisible"
+                                                            Value="True"/>
+
+                                                </MultiTrigger>
+
+                                                <MultiTrigger TargetType="Label">
+
+                                                    <MultiTrigger.Conditions>
+
+                                                        <BindingCondition
+                                                            Binding="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                                            Value="False"/>
+
+                                                        <BindingCondition
+                                                            Binding="{Binding Status}"
+                                                            Value="Zavrsen"/>
+
+                                                    </MultiTrigger.Conditions>
+
+                                                    <Setter Property="IsVisible"
+                                                            Value="True"/>
+
+                                                </MultiTrigger>
+
+                                            </Label.Triggers>
+
+                                        </Label>
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+
+                                <!-- ================================== -->
+                                <!-- DIJAGNOZA                          -->
+                                <!-- ================================== -->
+
+                                <Border BackgroundColor="#F5F8FA"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="12"
+                                        IsVisible="{Binding Dijagnoza, Converter={StaticResource IsStringNotEmptyConverter}}">
+
+                                    <VerticalStackLayout Spacing="9">
+
+                                        <HorizontalStackLayout Spacing="7">
+
+                                            <Image Source="services.png"
+                                                   WidthRequest="18"
+                                                   HeightRequest="18"
+                                                   VerticalOptions="Center"/>
+
+                                            <Label Text="Dijagnoza / intervencija"
+                                                   FontSize="12"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="#647D89"
+                                                   VerticalOptions="Center"/>
+
+                                        </HorizontalStackLayout>
+
+                                        <Label Text="{Binding Dijagnoza}"
+                                               FontSize="14"
+                                               TextColor="#183E4C"
+                                               LineBreakMode="WordWrap"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                                <!-- ================================== -->
+                                <!-- AKCIJE ZA SLOBODNE TERMINE         -->
+                                <!-- ================================== -->
+
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="10"
+                                      IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}, ConverterParameter=Slobodan}">
+
+                                    <Button Text="Dodijeli"
+                                            Style="{StaticResource ActionButton}"
+                                            BackgroundColor="#087F8C"
+                                            TextColor="White"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.DodijeliTerminCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <Button Grid.Column="1"
+                                            Text="Obriši"
+                                            Style="{StaticResource ActionButton}"
+                                            BackgroundColor="#FDECEC"
+                                            TextColor="#D9534F"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.ObrisiTerminCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                </Grid>
+
+                                <!-- ================================== -->
+                                <!-- AKCIJE ZA ZAUZETE TERMINE          -->
+                                <!-- ================================== -->
+
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="10"
+                                      IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}, ConverterParameter=Zauzet}">
+
+                                    <Button Text="Otkaži"
+                                            Style="{StaticResource ActionButton}"
+                                            BackgroundColor="#FDECEC"
+                                            TextColor="#D9534F"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.OtkaziTerminCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <Button Grid.Column="1"
+                                            Text="Završi"
+                                            Style="{StaticResource ActionButton}"
+                                            BackgroundColor="#087F8C"
+                                            TextColor="White"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:TerminiPage}}, Path=BindingContext.ZavrsiTerminCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                </Grid>
+
+                                <!-- ================================== -->
+                                <!-- ZAVRSEN TERMIN                     -->
+                                <!-- ================================== -->
+
+                                <Border BackgroundColor="#E8F5E9"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="10"
+                                        IsVisible="{Binding Status, Converter={StaticResource StatusToBoolConverter}, ConverterParameter=Zavrsen}">
+
+                                    <HorizontalStackLayout Spacing="7"
+                                                           HorizontalOptions="Center">
+
+                                        <Image Source="calendar_check.png"
+                                               WidthRequest="17"
+                                               HeightRequest="17"
+                                               VerticalOptions="Center"/>
+
+                                        <Label Text="Termin je završen"
+                                               FontSize="12"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#388E3C"
+                                               VerticalOptions="Center"/>
+
+                                    </HorizontalStackLayout>
+
+                                </Border>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+                <!-- ================================== -->
+                <!-- FOOTER                             -->
+                <!-- ================================== -->
+
+                <CollectionView.Footer>
+
+                    <VerticalStackLayout Padding="20,26,20,24"
+                                         Spacing="8">
+
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                                               Spacing="6">
+
+                            <Image Source="shield_check.png"
+                                   WidthRequest="15"
+                                   HeightRequest="15"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Interna evidencija termina"
+                                   FontSize="12"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <Label Text="DentalCare © 2026"
+                               FontSize="11"
+                               TextColor="#82949D"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </CollectionView.Footer>
+
+            </CollectionView>
+
+        </Grid>
+
     </Grid>
+
 </ContentPage>

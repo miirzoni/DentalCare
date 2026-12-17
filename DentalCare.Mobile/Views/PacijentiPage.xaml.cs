@@ -9,6 +9,7 @@ public partial class PacijentiPage : ContentPage
     public PacijentiPage(PacijentiViewModel vm)
     {
         InitializeComponent();
+
         BindingContext = vm;
         _vm = vm;
     }
@@ -16,6 +17,13 @@ public partial class PacijentiPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
         await _vm.UcitajPacijente();
+    }
+
+    private async void Nazad_Clicked(
+        object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
     }
 }

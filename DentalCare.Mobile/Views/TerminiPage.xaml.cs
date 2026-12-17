@@ -9,6 +9,7 @@ public partial class TerminiPage : ContentPage
     public TerminiPage(TerminiViewModel vm)
     {
         InitializeComponent();
+
         BindingContext = vm;
         _vm = vm;
     }
@@ -16,6 +17,13 @@ public partial class TerminiPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
         await _vm.UcitajTermine();
+    }
+
+    private async void Nazad_Clicked(
+        object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
     }
 }

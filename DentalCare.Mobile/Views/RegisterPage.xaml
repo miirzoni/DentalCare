@@ -3,52 +3,461 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="DentalCare.Mobile.Views.RegisterPage"
-    BackgroundColor="#F5F8FA"
+    BackgroundColor="#087F8C"
+    SafeAreaEdges="None"
     Shell.NavBarIsVisible="False">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="28,35,28,30" Spacing="17">
-            <Label Text="DentalCare" FontSize="30" FontAttributes="Bold" TextColor="#123B4A" HorizontalOptions="Center"/>
-            <Label Text="Kreirajte svoj račun" FontSize="25" FontAttributes="Bold" TextColor="#183E4C"/>
-            <Label Text="Popunite podatke kako biste nastavili." FontSize="14" TextColor="#82949D"/>
+    <Grid SafeAreaEdges="Container"
+          BackgroundColor="#087F8C">
 
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Ime i prezime" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Text="{Binding ImePrezime}" Placeholder="Unesite ime i prezime" BackgroundColor="White"/>
+        <ScrollView SafeAreaEdges="SoftInput">
+
+            <VerticalStackLayout
+                BackgroundColor="#F5F8FA"
+                Spacing="0">
+
+                <!-- ZAGLAVLJE -->
+
+                <Border StrokeThickness="0"
+                        StrokeShape="RoundRectangle 0,0,28,28"
+                        Padding="20,8,20,28">
+
+                    <Border.Background>
+                        <LinearGradientBrush
+                            StartPoint="0,0"
+                            EndPoint="1,1">
+
+                            <GradientStop Color="#087F8C" Offset="0"/>
+                            <GradientStop Color="#075E69" Offset="1"/>
+
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <!-- POVRATAK NA LOGIN -->
+
+                        <HorizontalStackLayout
+                            Spacing="8"
+                            HorizontalOptions="Start"
+                            MinimumHeightRequest="44">
+
+                            <HorizontalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding IdiNaLoginCommand}"/>
+                            </HorizontalStackLayout.GestureRecognizers>
+
+                            <Image Source="arrow_left.png"
+                                   WidthRequest="20"
+                                   HeightRequest="20"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Nazad na prijavu"
+                                   TextColor="White"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <!-- LOGO I NAZIV -->
+
+                        <HorizontalStackLayout
+                            HorizontalOptions="Center"
+                            Spacing="14">
+
+                            <Border BackgroundColor="White"
+                                    WidthRequest="60"
+                                    HeightRequest="60"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 18">
+
+                                <Image Source="tooth.png"
+                                       WidthRequest="36"
+                                       HeightRequest="36"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                Spacing="2">
+
+                                <Label Text="DentalCare"
+                                       FontSize="28"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="White"/>
+
+                                <Label Text="Vaš osmijeh, naša briga."
+                                       FontSize="12"
+                                       TextColor="#D0F1F2"/>
+
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- KARTICA ZA REGISTRACIJU -->
+
+                <Border BackgroundColor="White"
+                        Stroke="#E2EAED"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 24"
+                        Margin="20,-14,20,0"
+                        Padding="22,22">
+
+                    <Border.Shadow>
+                        <Shadow Brush="#123B4A"
+                                Offset="0,5"
+                                Radius="18"
+                                Opacity="0.08"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <!-- NASLOV -->
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="Kreirajte račun"
+                                   FontSize="26"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183E4C"/>
+
+                            <Label Text="Popunite podatke kako biste nastavili."
+                                   FontSize="13"
+                                   TextColor="#647D89"/>
+
+                        </VerticalStackLayout>
+
+                        <!-- IME I PREZIME -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="Ime i prezime"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183E4C"/>
+
+                            <Border BackgroundColor="#F5F8FA"
+                                    Stroke="#E2EAED"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 13"
+                                    Padding="13,0"
+                                    HeightRequest="50">
+
+                                <Grid ColumnDefinitions="22,*"
+                                      ColumnSpacing="10">
+
+                                    <Image Source="user.png"
+                                           WidthRequest="21"
+                                           HeightRequest="21"
+                                           VerticalOptions="Center"/>
+
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding ImePrezime}"
+                                           Placeholder="Unesite ime i prezime"
+                                           TextColor="#183E4C"
+                                           PlaceholderColor="#758993"
+                                           BackgroundColor="Transparent"
+                                           FontSize="14"
+                                           ReturnType="Next"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- EMAIL ADRESA -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="Email adresa"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183E4C"/>
+
+                            <Border BackgroundColor="#F5F8FA"
+                                    Stroke="#E2EAED"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 13"
+                                    Padding="13,0"
+                                    HeightRequest="50">
+
+                                <Grid ColumnDefinitions="22,*"
+                                      ColumnSpacing="10">
+
+                                    <Image Source="mail.png"
+                                           WidthRequest="21"
+                                           HeightRequest="21"
+                                           VerticalOptions="Center"/>
+
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding Email}"
+                                           Placeholder="ime@email.com"
+                                           Keyboard="Email"
+                                           TextColor="#183E4C"
+                                           PlaceholderColor="#758993"
+                                           BackgroundColor="Transparent"
+                                           FontSize="14"
+                                           IsSpellCheckEnabled="False"
+                                           IsTextPredictionEnabled="False"
+                                           ReturnType="Next"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- BROJ TELEFONA -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="Broj telefona"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183E4C"/>
+
+                            <Border BackgroundColor="#F5F8FA"
+                                    Stroke="#E2EAED"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 13"
+                                    Padding="13,0"
+                                    HeightRequest="50">
+
+                                <Grid ColumnDefinitions="22,*"
+                                      ColumnSpacing="10">
+
+                                    <Image Source="phone.png"
+                                           WidthRequest="21"
+                                           HeightRequest="21"
+                                           VerticalOptions="Center"/>
+
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding Telefon}"
+                                           Placeholder="06X XXX XXX"
+                                           Keyboard="Telephone"
+                                           TextColor="#183E4C"
+                                           PlaceholderColor="#758993"
+                                           BackgroundColor="Transparent"
+                                           FontSize="14"
+                                           ReturnType="Next"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- LOZINKA -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="Lozinka"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183E4C"/>
+
+                            <Border BackgroundColor="#F5F8FA"
+                                    Stroke="#E2EAED"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 13"
+                                    Padding="13,0"
+                                    HeightRequest="50">
+
+                                <Grid ColumnDefinitions="22,*,36"
+                                      ColumnSpacing="10">
+
+                                    <Image Source="lock.png"
+                                           WidthRequest="21"
+                                           HeightRequest="21"
+                                           VerticalOptions="Center"/>
+
+                                    <Entry x:Name="LozinkaEntry"
+                                           Grid.Column="1"
+                                           Text="{Binding Lozinka}"
+                                           Placeholder="Kreirajte lozinku"
+                                           IsPassword="True"
+                                           TextColor="#183E4C"
+                                           PlaceholderColor="#758993"
+                                           BackgroundColor="Transparent"
+                                           FontSize="14"
+                                           ReturnType="Next"/>
+
+                                    <ImageButton
+                                        x:Name="PrikaziLozinkuButton"
+                                        Grid.Column="2"
+                                        Source="eye.png"
+                                        BackgroundColor="Transparent"
+                                        WidthRequest="36"
+                                        HeightRequest="44"
+                                        Padding="8"
+                                        VerticalOptions="Center"
+                                        SemanticProperties.Description="Prikaži ili sakrij lozinku"
+                                        Clicked="PrikaziLozinku_Clicked"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- POTVRDA LOZINKE -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="Potvrdite lozinku"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#183E4C"/>
+
+                            <Border BackgroundColor="#F5F8FA"
+                                    Stroke="#E2EAED"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 13"
+                                    Padding="13,0"
+                                    HeightRequest="50">
+
+                                <Grid ColumnDefinitions="22,*,36"
+                                      ColumnSpacing="10">
+
+                                    <Image Source="lock.png"
+                                           WidthRequest="21"
+                                           HeightRequest="21"
+                                           VerticalOptions="Center"/>
+
+                                    <Entry x:Name="PotvrdaLozinkeEntry"
+                                           Grid.Column="1"
+                                           Text="{Binding PotvrdaLozinke}"
+                                           Placeholder="Ponovite lozinku"
+                                           IsPassword="True"
+                                           TextColor="#183E4C"
+                                           PlaceholderColor="#758993"
+                                           BackgroundColor="Transparent"
+                                           FontSize="14"
+                                           ReturnType="Done"/>
+
+                                    <ImageButton
+                                        x:Name="PrikaziPotvrduButton"
+                                        Grid.Column="2"
+                                        Source="eye.png"
+                                        BackgroundColor="Transparent"
+                                        WidthRequest="36"
+                                        HeightRequest="44"
+                                        Padding="8"
+                                        VerticalOptions="Center"
+                                        SemanticProperties.Description="Prikaži ili sakrij potvrdu lozinke"
+                                        Clicked="PrikaziPotvrdu_Clicked"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- REGISTRACIJA -->
+
+                        <Button Text="Kreirajte račun  →"
+                                Command="{Binding RegistrujCommand}"
+                                BackgroundColor="#087F8C"
+                                TextColor="White"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="16"
+                                CornerRadius="13"
+                                HeightRequest="54"
+                                Margin="0,4,0,0"/>
+
+                        <!-- RAZDJELNIK -->
+
+                        <Grid ColumnDefinitions="*,Auto,*"
+                              ColumnSpacing="12">
+
+                            <BoxView Color="#E2EAED"
+                                     HeightRequest="1"
+                                     VerticalOptions="Center"/>
+
+                            <Label Grid.Column="1"
+                                   Text="ILI"
+                                   FontSize="11"
+                                   TextColor="#82949D"
+                                   FontFamily="OpenSansSemibold"/>
+
+                            <BoxView Grid.Column="2"
+                                     Color="#E2EAED"
+                                     HeightRequest="1"
+                                     VerticalOptions="Center"/>
+
+                        </Grid>
+
+                        <!-- POSTOJECI RACUN -->
+
+                        <HorizontalStackLayout
+                            HorizontalOptions="Center"
+                            Spacing="5">
+
+                            <Label Text="Već imate račun?"
+                                   FontSize="13"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Prijavite se"
+                                   FontSize="13"
+                                   TextColor="#087F8C"
+                                   FontFamily="OpenSansSemibold"
+                                   VerticalOptions="Center">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding IdiNaLoginCommand}"/>
+                                </Label.GestureRecognizers>
+
+                            </Label>
+
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- FOOTER -->
+
+                <VerticalStackLayout
+                    Padding="20,18,20,18"
+                    Spacing="8">
+
+                    <HorizontalStackLayout
+                        HorizontalOptions="Center"
+                        Spacing="6">
+
+                        <Image Source="shield_check.png"
+                               WidthRequest="15"
+                               HeightRequest="15"
+                               VerticalOptions="Center"/>
+
+                        <Label Text="Sigurna registracija"
+                               FontSize="12"
+                               TextColor="#647D89"
+                               VerticalOptions="Center"/>
+
+                    </HorizontalStackLayout>
+
+                    <Label Text="DentalCare © 2026"
+                           FontSize="11"
+                           TextColor="#82949D"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Email adresa" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Text="{Binding Email}" Placeholder="ime@email.com" Keyboard="Email" BackgroundColor="White"/>
-            </VerticalStackLayout>
+        </ScrollView>
 
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Broj telefona" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Text="{Binding Telefon}" Placeholder="06X XXX XXX" Keyboard="Telephone" BackgroundColor="White"/>
-            </VerticalStackLayout>
+    </Grid>
 
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Lozinka" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Text="{Binding Lozinka}" Placeholder="Kreirajte lozinku" IsPassword="True" BackgroundColor="White"/>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Potvrdite lozinku" TextColor="#183E4C" FontAttributes="Bold"/>
-                <Entry Text="{Binding PotvrdaLozinke}" Placeholder="Ponovite lozinku" IsPassword="True" BackgroundColor="White"/>
-            </VerticalStackLayout>
-
-            <Button Text="Registruj se"
-                    Command="{Binding RegistrujCommand}"
-                    BackgroundColor="#087F8C" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="14" HeightRequest="54"/>
-
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
-                <Label Text="Već imate račun?" TextColor="#82949D"/>
-                <Label Text="Prijavite se" TextColor="#087F8C" FontAttributes="Bold">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding IdiNaLoginCommand}"/>
-                    </Label.GestureRecognizers>
-                </Label>
-            </HorizontalStackLayout>
-        </VerticalStackLayout>
-    </ScrollView>
 </ContentPage>

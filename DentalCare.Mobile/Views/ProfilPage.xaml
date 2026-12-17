@@ -3,65 +3,573 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="DentalCare.Mobile.Views.ProfilPage"
-    BackgroundColor="#F5F8FA"
+    BackgroundColor="#087F8C"
+    SafeAreaEdges="None"
+    Shell.NavBarIsVisible="False"
     Title="Moj profil">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="24,20,24,30" Spacing="16">
+    <ContentPage.Resources>
+        <ResourceDictionary>
 
-            <!-- Podaci o korisniku -->
-            <Label Text="Osobni podaci" FontSize="18" FontAttributes="Bold" TextColor="#183E4C"/>
+            <Style x:Key="ProfileCard" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="Stroke" Value="#E2EAED"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 20"/>
+                <Setter Property="Padding" Value="20"/>
+            </Style>
 
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Ime i prezime" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
-                <Entry Text="{Binding ImePrezime}" BackgroundColor="White"/>
+            <Style x:Key="InputBorder" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="#F5F8FA"/>
+                <Setter Property="Stroke" Value="#E2EAED"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+                <Setter Property="Padding" Value="12,0"/>
+                <Setter Property="MinimumHeightRequest" Value="54"/>
+            </Style>
+
+            <Style x:Key="InputLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="TextColor" Value="#183E4C"/>
+            </Style>
+
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="19"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="TextColor" Value="#183E4C"/>
+            </Style>
+
+            <Style x:Key="ProfileEntry" TargetType="Entry">
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="TextColor" Value="#183E4C"/>
+                <Setter Property="PlaceholderColor" Value="#758993"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+            </Style>
+
+            <Style x:Key="InputIcon" TargetType="Image">
+                <Setter Property="WidthRequest" Value="21"/>
+                <Setter Property="HeightRequest" Value="21"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+            </Style>
+
+            <Style x:Key="EyeButton" TargetType="ImageButton">
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="WidthRequest" Value="40"/>
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+            </Style>
+
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#087F8C"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="CornerRadius" Value="13"/>
+                <Setter Property="HeightRequest" Value="54"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid SafeAreaEdges="Container"
+          BackgroundColor="#087F8C">
+
+        <ScrollView SafeAreaEdges="SoftInput"
+                    BackgroundColor="#F5F8FA">
+
+            <VerticalStackLayout Spacing="0"
+                                 BackgroundColor="#F5F8FA">
+
+                <!-- ================================== -->
+                <!-- ZAGLAVLJE PROFILA                  -->
+                <!-- ================================== -->
+
+                <Border StrokeThickness="0"
+                        StrokeShape="RoundRectangle 0,0,28,28"
+                        Padding="20,12,20,28">
+
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0"
+                                             EndPoint="1,1">
+                            <GradientStop Color="#087F8C"
+                                          Offset="0"/>
+                            <GradientStop Color="#075E69"
+                                          Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <VerticalStackLayout Spacing="18">
+
+                        <!-- NAVIGACIJA -->
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="12">
+
+                            <Border BackgroundColor="#26FFFFFF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 13"
+                                    WidthRequest="44"
+                                    HeightRequest="44">
+
+                                <ImageButton Source="arrow_left.png"
+                                             BackgroundColor="Transparent"
+                                             Padding="12"
+                                             SemanticProperties.Description="Povratak na prethodnu stranicu"
+                                             Clicked="Nazad_Clicked"/>
+
+                            </Border>
+
+                            <Label Grid.Column="1"
+                                   Text="Moj profil"
+                                   FontSize="18"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   VerticalOptions="Center"/>
+
+                            <Label Grid.Column="2"
+                                   Text="DentalCare"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#D0F1F2"
+                                   VerticalOptions="Center"/>
+
+                        </Grid>
+
+                        <!-- PROFILNA IKONICA -->
+
+                        <VerticalStackLayout Spacing="10"
+                                             Padding="0,4,0,4">
+
+                            <Border BackgroundColor="#26FFFFFF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 50"
+                                    WidthRequest="100"
+                                    HeightRequest="100"
+                                    HorizontalOptions="Center">
+
+                                <Border BackgroundColor="White"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 42"
+                                        WidthRequest="84"
+                                        HeightRequest="84"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+
+                                    <Image Source="user.png"
+                                           WidthRequest="44"
+                                           HeightRequest="44"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                </Border>
+
+                            </Border>
+
+                            <!-- IME KORISNIKA -->
+
+                            <Label Text="{Binding ImeProfila}"
+                                   FontSize="26"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="WordWrap"/>
+
+                            <!-- ULOGA -->
+
+                            <Border BackgroundColor="#26FFFFFF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="16,6"
+                                    HorizontalOptions="Center">
+
+                                <Label Text="{Binding Uloga}"
+                                       FontSize="12"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="White"
+                                       HorizontalTextAlignment="Center"/>
+
+                            </Border>
+
+                            <Label Text="Moj DentalCare račun"
+                                   FontSize="13"
+                                   TextColor="#D0F1F2"
+                                   HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- ================================== -->
+                <!-- SADRZAJ STRANICE                   -->
+                <!-- ================================== -->
+
+                <VerticalStackLayout Padding="20,22,20,26"
+                                     Spacing="22">
+
+                    <!-- LICNI PODACI -->
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Lični podaci"
+                               Style="{StaticResource SectionTitle}"/>
+
+                        <Border Style="{StaticResource ProfileCard}">
+
+                            <VerticalStackLayout Spacing="18">
+
+                                <Label Text="Upravljajte svojim ličnim i kontaktnim podacima."
+                                       FontSize="13"
+                                       TextColor="#647D89"
+                                       LineBreakMode="WordWrap"/>
+
+                                <!-- IME I PREZIME -->
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label Text="Ime i prezime"
+                                           Style="{StaticResource InputLabel}"/>
+
+                                    <Border Style="{StaticResource InputBorder}">
+
+                                        <Grid ColumnDefinitions="Auto,*"
+                                              ColumnSpacing="12">
+
+                                            <Image Source="user.png"
+                                                   Style="{StaticResource InputIcon}"/>
+
+                                            <Entry Grid.Column="1"
+                                                   Text="{Binding ImePrezime}"
+                                                   Placeholder="Unesite ime i prezime"
+                                                   ReturnType="Next"
+                                                   Style="{StaticResource ProfileEntry}"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!-- EMAIL / KORISNICKO IME -->
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label Text="Email (korisničko ime)"
+                                           Style="{StaticResource InputLabel}"/>
+
+                                    <Border Style="{StaticResource InputBorder}">
+
+                                        <Grid ColumnDefinitions="Auto,*"
+                                              ColumnSpacing="12">
+
+                                            <Image Source="mail.png"
+                                                   Style="{StaticResource InputIcon}"/>
+
+                                            <Entry Grid.Column="1"
+                                                   Text="{Binding Email}"
+                                                   Placeholder="Unesite korisničko ime"
+                                                   Keyboard="Email"
+                                                   IsSpellCheckEnabled="False"
+                                                   IsTextPredictionEnabled="False"
+                                                   ReturnType="Next"
+                                                   Style="{StaticResource ProfileEntry}"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!-- TELEFON -->
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label Text="Telefon"
+                                           Style="{StaticResource InputLabel}"/>
+
+                                    <Border Style="{StaticResource InputBorder}">
+
+                                        <Grid ColumnDefinitions="Auto,*"
+                                              ColumnSpacing="12">
+
+                                            <Image Source="phone.png"
+                                                   Style="{StaticResource InputIcon}"/>
+
+                                            <Entry Grid.Column="1"
+                                                   Text="{Binding Telefon}"
+                                                   Placeholder="Unesite broj telefona"
+                                                   Keyboard="Telephone"
+                                                   ReturnType="Done"
+                                                   Style="{StaticResource ProfileEntry}"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!-- CUVANJE PODATAKA -->
+
+                                <Button Text="Sačuvaj izmjene"
+                                        Command="{Binding SacuvajCommand}"
+                                        Style="{StaticResource PrimaryButton}"
+                                        Margin="0,4,0,0"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- SIGURNOST RACUNA                   -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Sigurnost računa"
+                               Style="{StaticResource SectionTitle}"/>
+
+                        <Border Style="{StaticResource ProfileCard}">
+
+                            <VerticalStackLayout Spacing="18">
+
+                                <!-- NASLOV KARTICE -->
+
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="12">
+
+                                    <Border BackgroundColor="#E7F6F5"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 13"
+                                            WidthRequest="48"
+                                            HeightRequest="48">
+
+                                        <Image Source="lock.png"
+                                               WidthRequest="25"
+                                               HeightRequest="25"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="4"
+                                                         VerticalOptions="Center">
+
+                                        <Label Text="Promjena lozinke"
+                                               FontSize="16"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#183E4C"/>
+
+                                        <Label Text="Zaštitite svoj korisnički račun."
+                                               FontSize="12"
+                                               TextColor="#647D89"/>
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+
+                                <BoxView Color="#E2EAED"
+                                         HeightRequest="1"/>
+
+                                <!-- TRENUTNA LOZINKA -->
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label Text="Trenutna lozinka"
+                                           Style="{StaticResource InputLabel}"/>
+
+                                    <Border Style="{StaticResource InputBorder}">
+
+                                        <Grid ColumnDefinitions="Auto,*,Auto"
+                                              ColumnSpacing="8">
+
+                                            <Image Source="lock.png"
+                                                   Style="{StaticResource InputIcon}"/>
+
+                                            <Entry Grid.Column="1"
+                                                   x:Name="TrenutnaLozinkaEntry"
+                                                   Text="{Binding TrenutnaLozinka}"
+                                                   Placeholder="Trenutna lozinka"
+                                                   IsPassword="True"
+                                                   IsSpellCheckEnabled="False"
+                                                   IsTextPredictionEnabled="False"
+                                                   ReturnType="Next"
+                                                   Style="{StaticResource ProfileEntry}"/>
+
+                                            <ImageButton Grid.Column="2"
+                                                         x:Name="TrenutnaLozinkaButton"
+                                                         Source="eye.png"
+                                                         Style="{StaticResource EyeButton}"
+                                                         SemanticProperties.Description="Prikaži ili sakrij trenutnu lozinku"
+                                                         Clicked="PrikaziTrenutnuLozinku_Clicked"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!-- NOVA LOZINKA -->
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label Text="Nova lozinka"
+                                           Style="{StaticResource InputLabel}"/>
+
+                                    <Border Style="{StaticResource InputBorder}">
+
+                                        <Grid ColumnDefinitions="Auto,*,Auto"
+                                              ColumnSpacing="8">
+
+                                            <Image Source="lock.png"
+                                                   Style="{StaticResource InputIcon}"/>
+
+                                            <Entry Grid.Column="1"
+                                                   x:Name="NovaLozinkaEntry"
+                                                   Text="{Binding NovaLozinka}"
+                                                   Placeholder="Nova lozinka"
+                                                   IsPassword="True"
+                                                   IsSpellCheckEnabled="False"
+                                                   IsTextPredictionEnabled="False"
+                                                   ReturnType="Next"
+                                                   Style="{StaticResource ProfileEntry}"/>
+
+                                            <ImageButton Grid.Column="2"
+                                                         x:Name="NovaLozinkaButton"
+                                                         Source="eye.png"
+                                                         Style="{StaticResource EyeButton}"
+                                                         SemanticProperties.Description="Prikaži ili sakrij novu lozinku"
+                                                         Clicked="PrikaziNovuLozinku_Clicked"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!-- POTVRDA NOVE LOZINKE -->
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label Text="Potvrdite novu lozinku"
+                                           Style="{StaticResource InputLabel}"/>
+
+                                    <Border Style="{StaticResource InputBorder}">
+
+                                        <Grid ColumnDefinitions="Auto,*,Auto"
+                                              ColumnSpacing="8">
+
+                                            <Image Source="lock.png"
+                                                   Style="{StaticResource InputIcon}"/>
+
+                                            <Entry Grid.Column="1"
+                                                   x:Name="PotvrdaLozinkeEntry"
+                                                   Text="{Binding PotvrdaNoveLozinke}"
+                                                   Placeholder="Ponovite novu lozinku"
+                                                   IsPassword="True"
+                                                   IsSpellCheckEnabled="False"
+                                                   IsTextPredictionEnabled="False"
+                                                   ReturnType="Done"
+                                                   Style="{StaticResource ProfileEntry}"/>
+
+                                            <ImageButton Grid.Column="2"
+                                                         x:Name="PotvrdaLozinkeButton"
+                                                         Source="eye.png"
+                                                         Style="{StaticResource EyeButton}"
+                                                         SemanticProperties.Description="Prikaži ili sakrij potvrdu lozinke"
+                                                         Clicked="PrikaziPotvrduLozinke_Clicked"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!-- SIGURNOSNA NAPOMENA -->
+
+                                <Border BackgroundColor="#E7F6F5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="13">
+
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="10">
+
+                                        <Image Source="shield_check.png"
+                                               WidthRequest="23"
+                                               HeightRequest="23"
+                                               VerticalOptions="Start"/>
+
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Spacing="5">
+
+                                            <Label Text="Savjet za sigurnost"
+                                                   FontSize="12"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="#087F8C"/>
+
+                                            <Label Text="Nova lozinka mora sadržavati najmanje 8 znakova. Koristite snažnu i jedinstvenu lozinku."
+                                                   FontSize="12"
+                                                   TextColor="#39757A"
+                                                   LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- PROMJENA LOZINKE -->
+
+                                <Button Text="Promijeni lozinku"
+                                        Command="{Binding PromijeniLozinkuCommand}"
+                                        Style="{StaticResource PrimaryButton}"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- FOOTER -->
+
+                    <VerticalStackLayout Spacing="8"
+                                         Padding="0,6,0,8">
+
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                                               Spacing="6">
+
+                            <Image Source="shield_check.png"
+                                   WidthRequest="15"
+                                   HeightRequest="15"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Sigurnost vašeg računa"
+                                   FontSize="12"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <Label Text="DentalCare © 2026"
+                               FontSize="11"
+                               TextColor="#82949D"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Email (korisničko ime)" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
-                <Entry Text="{Binding Email}" BackgroundColor="White"/>
-            </VerticalStackLayout>
+        </ScrollView>
 
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Telefon" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
-                <Entry Text="{Binding Telefon}" BackgroundColor="White"/>
-            </VerticalStackLayout>
+    </Grid>
 
-            <Button Text="Sačuvaj izmjene"
-                    Command="{Binding SacuvajCommand}"
-                    BackgroundColor="#087F8C"
-                    TextColor="White"
-                    FontAttributes="Bold"
-                    HeightRequest="55"
-                    CornerRadius="14"/>
-
-            <!-- Promjena lozinke -->
-            <Label Text="Promjena lozinke" FontSize="18" FontAttributes="Bold" TextColor="#183E4C" Margin="0,20,0,0"/>
-
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Trenutna lozinka" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
-                <Entry Text="{Binding TrenutnaLozinka}" IsPassword="True" BackgroundColor="White"/>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Nova lozinka" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
-                <Entry Text="{Binding NovaLozinka}" IsPassword="True" BackgroundColor="White"/>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Potvrdite novu lozinku" FontSize="13" FontAttributes="Bold" TextColor="#183E4C"/>
-                <Entry Text="{Binding PotvrdaNoveLozinke}" IsPassword="True" BackgroundColor="White"/>
-            </VerticalStackLayout>
-
-            <Button Text="Promijeni lozinku"
-                    Command="{Binding PromijeniLozinkuCommand}"
-                    BackgroundColor="#0A6C78"
-                    TextColor="White"
-                    FontAttributes="Bold"
-                    HeightRequest="55"
-                    CornerRadius="14"
-                    Margin="0,10,0,0"/>
-
-        </VerticalStackLayout>
-    </ScrollView>
 </ContentPage>

@@ -4,39 +4,869 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:DentalCare.Mobile.Views"
     x:Class="DentalCare.Mobile.Views.KreirajTerminPage"
-    BackgroundColor="#F5F8FA"
+    BackgroundColor="#087F8C"
+    SafeAreaEdges="None"
+    Shell.NavBarIsVisible="False"
     Title="Kreiraj termine">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="24,20,24,30" Spacing="16">
+    <ContentPage.Resources>
 
-            <Label Text="Odaberite datum:" FontSize="14" FontAttributes="Bold" TextColor="#183E4C"/>
+        <ResourceDictionary>
 
-            <Picker ItemsSource="{Binding Datumi}" 
-                    SelectedItem="{Binding OdabraniDatum}"
-                    ItemDisplayBinding="{Binding StringFormat='{0:dd.MM.yyyy} (dddd)'}"
-                    BackgroundColor="White"/>
+            <Style x:Key="ScheduleCard"
+                   TargetType="Border">
 
-            <Label Text="Kliknite na sat koji želite otvoriti (08:00 - 16:00):" FontSize="14" FontAttributes="Bold" TextColor="#183E4C" Margin="0,10,0,0"/>
+                <Setter Property="BackgroundColor"
+                        Value="White"/>
 
-            <CollectionView ItemsSource="{Binding VremenskiSlotovi}">
-                <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="10" VerticalItemSpacing="10"/>
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer 
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:KreirajTerminPage}}, Path=BindingContext.DodajSlotCommand}"
-                                    CommandParameter="{Binding .}"/>
-                            </Border.GestureRecognizers>
-                            <Label Text="{Binding .}" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Setter Property="Stroke"
+                        Value="#E2EAED"/>
+
+                <Setter Property="StrokeThickness"
+                        Value="1"/>
+
+                <Setter Property="StrokeShape"
+                        Value="RoundRectangle 18"/>
+
+                <Setter Property="Padding"
+                        Value="16"/>
+
+            </Style>
+
+            <Style x:Key="SectionTitle"
+                   TargetType="Label">
+
+                <Setter Property="FontSize"
+                        Value="18"/>
+
+                <Setter Property="FontFamily"
+                        Value="OpenSansSemibold"/>
+
+                <Setter Property="TextColor"
+                        Value="#183E4C"/>
+
+            </Style>
+
+            <Style x:Key="SecondaryText"
+                   TargetType="Label">
+
+                <Setter Property="FontSize"
+                        Value="12"/>
+
+                <Setter Property="TextColor"
+                        Value="#647D89"/>
+
+            </Style>
+
+        </ResourceDictionary>
+
+    </ContentPage.Resources>
+
+    <Grid SafeAreaEdges="Container"
+          BackgroundColor="#087F8C">
+
+        <Grid RowDefinitions="Auto,*"
+              BackgroundColor="#F5F8FA">
+
+            <!-- ================================== -->
+            <!-- ZAGLAVLJE                          -->
+            <!-- ================================== -->
+
+            <Border Grid.Row="0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,0,28,28"
+                    Padding="20,12,20,26">
+
+                <Border.Background>
+
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+
+                        <GradientStop Color="#087F8C"
+                                      Offset="0"/>
+
+                        <GradientStop Color="#075E69"
+                                      Offset="1"/>
+
+                    </LinearGradientBrush>
+
+                </Border.Background>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+
+                        <Border BackgroundColor="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                WidthRequest="44"
+                                HeightRequest="44">
+
+                            <ImageButton Source="arrow_left.png"
+                                         BackgroundColor="Transparent"
+                                         Padding="12"
+                                         Clicked="Nazad_Clicked"
+                                         SemanticProperties.Description="Povratak na prethodnu stranicu"/>
+
                         </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
 
-        </VerticalStackLayout>
-    </ScrollView>
+                        <Label Grid.Column="1"
+                               Text="DentalCare"
+                               FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="#D0F1F2"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Spacing="7"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Kreiraj termine"
+                                   FontSize="27"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"/>
+
+                            <Label Text="Planirajte raspored rada ordinacije"
+                                   FontSize="13"
+                                   TextColor="#D0F1F2"
+                                   LineBreakMode="WordWrap"/>
+
+                        </VerticalStackLayout>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                WidthRequest="60"
+                                HeightRequest="60"
+                                VerticalOptions="Center">
+
+                            <Image Source="calendar_plus.png"
+                                   WidthRequest="34"
+                                   HeightRequest="34"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- ================================== -->
+            <!-- SADRZAJ STRANICE                   -->
+            <!-- ================================== -->
+
+            <ScrollView Grid.Row="1"
+                        BackgroundColor="#F5F8FA">
+
+                <VerticalStackLayout Padding="20,20,20,26"
+                                     Spacing="20">
+
+                    <!-- RADNO VRIJEME -->
+
+                    <Border BackgroundColor="#E7F6F5"
+                            Stroke="#C9E8E5"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="16">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="14">
+
+                            <Border BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    VerticalOptions="Center">
+
+                                <Image Source="calendar.png"
+                                       WidthRequest="28"
+                                       HeightRequest="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="5">
+
+                                <Label Text="Radno vrijeme ordinacije"
+                                       FontSize="12"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"/>
+
+                                <Label Text="08:00 – 16:00"
+                                       FontSize="22"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#183E4C"/>
+
+                                <Label Text="Trajanje termina: 30 minuta"
+                                       Style="{StaticResource SecondaryText}"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- ODABIR DATUMA                      -->
+                    <!-- ================================== -->
+
+                    <Label Text="1. Odaberite datum"
+                           Style="{StaticResource SectionTitle}"/>
+
+                    <Border Style="{StaticResource ScheduleCard}"
+                            Padding="12,16">
+
+                        <VerticalStackLayout Spacing="16">
+
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="10">
+
+                                <Image Source="calendar.png"
+                                       WidthRequest="23"
+                                       HeightRequest="23"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding PeriodDatuma}"
+                                       FontSize="14"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#183E4C"
+                                       VerticalOptions="Center"/>
+
+                            </Grid>
+
+                            <!-- SEDAM DATUMA -->
+
+                            <FlexLayout Direction="Row"
+                                        JustifyContent="SpaceBetween"
+                                        AlignItems="Stretch"
+                                        IsEnabled="{Binding MozeOdabratiDatum}"
+                                        BindableLayout.ItemsSource="{Binding Datumi}">
+
+                                <BindableLayout.ItemTemplate>
+
+                                    <DataTemplate>
+
+                                        <Border FlexLayout.Grow="1"
+                                                FlexLayout.Basis="0"
+                                                Margin="2,0"
+                                                Padding="2,12"
+                                                BackgroundColor="#F5F8FA"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 11">
+
+                                            <Border.GestureRecognizers>
+
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:KreirajTerminPage}}, Path=BindingContext.OdaberiDatumCommand}"
+                                                    CommandParameter="{Binding .}"/>
+
+                                            </Border.GestureRecognizers>
+
+                                            <Border.Triggers>
+
+                                                <DataTrigger TargetType="Border"
+                                                             Binding="{Binding JeOdabran}"
+                                                             Value="True">
+
+                                                    <Setter Property="BackgroundColor"
+                                                            Value="#087F8C"/>
+
+                                                </DataTrigger>
+
+                                            </Border.Triggers>
+
+                                            <VerticalStackLayout Spacing="8">
+
+                                                <Label Text="{Binding Dan}"
+                                                       FontSize="10"
+                                                       TextColor="#647D89"
+                                                       HorizontalTextAlignment="Center">
+
+                                                    <Label.Triggers>
+
+                                                        <DataTrigger TargetType="Label"
+                                                                     Binding="{Binding JeOdabran}"
+                                                                     Value="True">
+
+                                                            <Setter Property="TextColor"
+                                                                    Value="#D0F1F2"/>
+
+                                                        </DataTrigger>
+
+                                                    </Label.Triggers>
+
+                                                </Label>
+
+                                                <Label Text="{Binding BrojDana}"
+                                                       FontSize="18"
+                                                       FontFamily="OpenSansSemibold"
+                                                       TextColor="#183E4C"
+                                                       HorizontalTextAlignment="Center">
+
+                                                    <Label.Triggers>
+
+                                                        <DataTrigger TargetType="Label"
+                                                                     Binding="{Binding JeOdabran}"
+                                                                     Value="True">
+
+                                                            <Setter Property="TextColor"
+                                                                    Value="White"/>
+
+                                                        </DataTrigger>
+
+                                                    </Label.Triggers>
+
+                                                </Label>
+
+                                                <BoxView Color="#DCE6E9"
+                                                         WidthRequest="5"
+                                                         HeightRequest="5"
+                                                         CornerRadius="3"
+                                                         HorizontalOptions="Center">
+
+                                                    <BoxView.Triggers>
+
+                                                        <DataTrigger TargetType="BoxView"
+                                                                     Binding="{Binding JeOdabran}"
+                                                                     Value="True">
+
+                                                            <Setter Property="Color"
+                                                                    Value="White"/>
+
+                                                        </DataTrigger>
+
+                                                    </BoxView.Triggers>
+
+                                                </BoxView>
+
+                                            </VerticalStackLayout>
+
+                                        </Border>
+
+                                    </DataTemplate>
+
+                                </BindableLayout.ItemTemplate>
+
+                            </FlexLayout>
+
+                            <BoxView Color="#E2EAED"
+                                     HeightRequest="1"/>
+
+                            <Label Text="{Binding OdabraniDatumTekst, StringFormat='Odabrani datum: {0}'}"
+                                   FontSize="12"
+                                   TextColor="#647D89"
+                                   HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- STATISTIKA TERMINA                 -->
+                    <!-- ================================== -->
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12"
+                          IsVisible="{Binding RasporedUcitan}">
+
+                        <!-- KREIRANI TERMINI -->
+
+                        <Border Style="{StaticResource ScheduleCard}">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Border BackgroundColor="#E8F5E9"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        WidthRequest="44"
+                                        HeightRequest="44"
+                                        HorizontalOptions="Start">
+
+                                    <Image Source="calendar_check.png"
+                                           WidthRequest="25"
+                                           HeightRequest="25"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Label Text="{Binding KreiraniTermini}"
+                                       FontSize="30"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#388E3C"/>
+
+                                <Label Text="Kreirani termini"
+                                       FontSize="12"
+                                       TextColor="#647D89"
+                                       LineBreakMode="WordWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                        <!-- DOSTUPNI TERMINI -->
+
+                        <Border Grid.Column="1"
+                                Style="{StaticResource ScheduleCard}">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Border BackgroundColor="#E7F6F5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        WidthRequest="44"
+                                        HeightRequest="44"
+                                        HorizontalOptions="Start">
+
+                                    <Image Source="calendar.png"
+                                           WidthRequest="25"
+                                           HeightRequest="25"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Label Text="{Binding DostupniTermini}"
+                                       FontSize="30"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"/>
+
+                                <Label Text="Dostupno za kreiranje"
+                                       FontSize="12"
+                                       TextColor="#647D89"
+                                       LineBreakMode="WordWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </Grid>
+
+                    <!-- ================================== -->
+                    <!-- POPUNJENOST RASPOREDA              -->
+                    <!-- ================================== -->
+
+                    <Border Style="{StaticResource ScheduleCard}"
+                            IsVisible="{Binding RasporedUcitan}">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="8">
+
+                                <Label Text="Popunjenost rasporeda"
+                                       FontSize="14"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#183E4C"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding PopunjenostTekst}"
+                                       FontSize="16"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"/>
+
+                            </Grid>
+
+                            <ProgressBar Progress="{Binding Popunjenost}"
+                                         ProgressColor="#087F8C"
+                                         BackgroundColor="#E2EAED"
+                                         HeightRequest="8"/>
+
+                            <Label Text="Ukupno 16 termina u toku radnog dana."
+                                   Style="{StaticResource SecondaryText}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- NASLOV VREMENSKIH SLOTOVA          -->
+                    <!-- ================================== -->
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="10">
+
+                        <Label Text="2. Odaberite vrijeme"
+                               Style="{StaticResource SectionTitle}"
+                               VerticalOptions="Center"/>
+
+                        <Button Grid.Column="1"
+                                Text="Osvježi"
+                                Command="{Binding OsvjeziCommand}"
+                                IsEnabled="{Binding MozeOsvjeziti}"
+                                BackgroundColor="#E7F6F5"
+                                TextColor="#087F8C"
+                                FontSize="12"
+                                FontFamily="OpenSansSemibold"
+                                HeightRequest="38"
+                                CornerRadius="10"
+                                Padding="12,0"/>
+
+                    </Grid>
+
+                    <!-- LEGENDA -->
+
+                    <HorizontalStackLayout Spacing="18">
+
+                        <HorizontalStackLayout Spacing="6">
+
+                            <BoxView Color="#087F8C"
+                                     WidthRequest="12"
+                                     HeightRequest="12"
+                                     CornerRadius="3"
+                                     VerticalOptions="Center"/>
+
+                            <Label Text="Dostupno"
+                                   FontSize="12"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Spacing="6">
+
+                            <BoxView Color="#388E3C"
+                                     WidthRequest="12"
+                                     HeightRequest="12"
+                                     CornerRadius="3"
+                                     VerticalOptions="Center"/>
+
+                            <Label Text="Kreirano"
+                                   FontSize="12"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                    </HorizontalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- INDIKATOR UCITAVANJA               -->
+                    <!-- ================================== -->
+
+                    <HorizontalStackLayout
+                        Spacing="10"
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding ObradaUToku}">
+
+                        <ActivityIndicator
+                            IsRunning="{Binding ObradaUToku}"
+                            Color="#087F8C"
+                            WidthRequest="24"
+                            HeightRequest="24"/>
+
+                        <Label Text="Obrada podataka..."
+                               FontSize="13"
+                               TextColor="#647D89"
+                               VerticalOptions="Center"/>
+
+                    </HorizontalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- VREMENSKI SLOTOVI                  -->
+                    <!-- ================================== -->
+
+                    <FlexLayout Direction="Row"
+                                Wrap="Wrap"
+                                JustifyContent="Start"
+                                AlignItems="Start"
+                                IsEnabled="{Binding MozeKreirati}"
+                                BindableLayout.ItemsSource="{Binding VremenskiSlotovi}">
+
+                        <BindableLayout.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Grid FlexLayout.Basis="33.333%"
+                                      Padding="4">
+
+                                    <Border BackgroundColor="#087F8C"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 14"
+                                            Padding="8,14"
+                                            IsEnabled="{Binding JeDostupan}">
+
+                                        <Border.GestureRecognizers>
+
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type local:KreirajTerminPage}}, Path=BindingContext.DodajSlotCommand}"
+                                                CommandParameter="{Binding .}"/>
+
+                                        </Border.GestureRecognizers>
+
+                                        <Border.Triggers>
+
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding JeKreiran}"
+                                                         Value="True">
+
+                                                <Setter Property="BackgroundColor"
+                                                        Value="#E8F5E9"/>
+
+                                                <Setter Property="Stroke"
+                                                        Value="#C8E6C9"/>
+
+                                                <Setter Property="StrokeThickness"
+                                                        Value="1"/>
+
+                                            </DataTrigger>
+
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding RasporedUcitan}"
+                                                         Value="False">
+
+                                                <Setter Property="BackgroundColor"
+                                                        Value="#E2EAED"/>
+
+                                            </DataTrigger>
+
+                                        </Border.Triggers>
+
+                                        <VerticalStackLayout Spacing="6">
+
+                                            <!-- SIMBOL -->
+
+                                            <Label Text="{Binding Simbol}"
+                                                   FontSize="23"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="White"
+                                                   HorizontalTextAlignment="Center">
+
+                                                <Label.Triggers>
+
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding JeKreiran}"
+                                                                 Value="True">
+
+                                                        <Setter Property="TextColor"
+                                                                Value="#388E3C"/>
+
+                                                    </DataTrigger>
+
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding RasporedUcitan}"
+                                                                 Value="False">
+
+                                                        <Setter Property="TextColor"
+                                                                Value="#647D89"/>
+
+                                                    </DataTrigger>
+
+                                                </Label.Triggers>
+
+                                            </Label>
+
+                                            <!-- VRIJEME -->
+
+                                            <Label Text="{Binding Vrijeme}"
+                                                   FontSize="17"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="White"
+                                                   HorizontalTextAlignment="Center">
+
+                                                <Label.Triggers>
+
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding JeKreiran}"
+                                                                 Value="True">
+
+                                                        <Setter Property="TextColor"
+                                                                Value="#388E3C"/>
+
+                                                    </DataTrigger>
+
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding RasporedUcitan}"
+                                                                 Value="False">
+
+                                                        <Setter Property="TextColor"
+                                                                Value="#647D89"/>
+
+                                                    </DataTrigger>
+
+                                                </Label.Triggers>
+
+                                            </Label>
+
+                                            <!-- STATUS -->
+
+                                            <Label Text="{Binding StatusTekst}"
+                                                   FontSize="10"
+                                                   TextColor="#D0F1F2"
+                                                   HorizontalTextAlignment="Center">
+
+                                                <Label.Triggers>
+
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding JeKreiran}"
+                                                                 Value="True">
+
+                                                        <Setter Property="TextColor"
+                                                                Value="#388E3C"/>
+
+                                                    </DataTrigger>
+
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding RasporedUcitan}"
+                                                                 Value="False">
+
+                                                        <Setter Property="TextColor"
+                                                                Value="#647D89"/>
+
+                                                    </DataTrigger>
+
+                                                </Label.Triggers>
+
+                                            </Label>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                </Grid>
+
+                            </DataTemplate>
+
+                        </BindableLayout.ItemTemplate>
+
+                    </FlexLayout>
+
+                    <!-- ================================== -->
+                    <!-- SVI TERMINI KREIRANI               -->
+                    <!-- ================================== -->
+
+                    <Border BackgroundColor="#E8F5E9"
+                            Stroke="#C8E6C9"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="16"
+                            IsVisible="{Binding SviTerminiKreirani}">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+
+                            <Image Source="calendar_check.png"
+                                   WidthRequest="30"
+                                   HeightRequest="30"
+                                   VerticalOptions="Center"/>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="5">
+
+                                <Label Text="Raspored je kompletiran!"
+                                       FontSize="15"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#388E3C"/>
+
+                                <Label Text="Svi termini za odabrani datum su kreirani."
+                                       FontSize="12"
+                                       TextColor="#647D89"
+                                       LineBreakMode="WordWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- INFORMATIVNA KARTICA               -->
+                    <!-- ================================== -->
+
+                    <Border BackgroundColor="#E7F6F5"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+
+                            <Border BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    WidthRequest="32"
+                                    HeightRequest="32"
+                                    VerticalOptions="Start">
+
+                                <Label Text="i"
+                                       FontSize="19"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="6">
+
+                                <Label Text="Informacija"
+                                       FontSize="13"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"/>
+
+                                <Label Text="Kreirani termini automatski postaju dostupni pacijentima za zakazivanje. Terminima možete upravljati putem stranice Termini."
+                                       FontSize="12"
+                                       TextColor="#647D89"
+                                       LineBreakMode="WordWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- FOOTER                             -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout Spacing="8"
+                                         Margin="0,6,0,0">
+
+                        <HorizontalStackLayout
+                            HorizontalOptions="Center"
+                            Spacing="6">
+
+                            <Image Source="shield_check.png"
+                                   WidthRequest="16"
+                                   HeightRequest="16"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Upravljanje rasporedom ordinacije"
+                                   FontSize="11"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <Label Text="DentalCare © 2026"
+                               FontSize="11"
+                               TextColor="#82949D"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </ScrollView>
+
+        </Grid>
+
+    </Grid>
+
 </ContentPage>

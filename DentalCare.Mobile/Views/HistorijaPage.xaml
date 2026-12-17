@@ -5,40 +5,509 @@
     xmlns:local="clr-namespace:DentalCare.Mobile.Views"
     xmlns:converters="clr-namespace:DentalCare.Mobile.Converters"
     x:Class="DentalCare.Mobile.Views.HistorijaPage"
-    BackgroundColor="#F5F8FA"
+    BackgroundColor="#087F8C"
+    SafeAreaEdges="None"
+    Shell.NavBarIsVisible="False"
     Title="Historija posjeta">
 
     <ContentPage.Resources>
+
         <ResourceDictionary>
-            <converters:IsStringNotEmptyConverter x:Key="IsStringNotEmptyConverter" />
+
+            <converters:IsStringNotEmptyConverter
+                x:Key="IsStringNotEmptyConverter"/>
+
+            <!-- STILOVI -->
+
+            <Style x:Key="HistoryCard" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="Stroke" Value="#E2EAED"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 18"/>
+                <Setter Property="Padding" Value="16"/>
+            </Style>
+
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="19"/>
+                <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+                <Setter Property="TextColor" Value="#183E4C"/>
+            </Style>
+
+            <Style x:Key="SecondaryText" TargetType="Label">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="TextColor" Value="#647D89"/>
+            </Style>
+
         </ResourceDictionary>
+
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*" Padding="20">
+    <!-- ========================================== -->
+    <!-- GLAVNI LAYOUT                              -->
+    <!-- ========================================== -->
 
-        <Label Grid.Row="0"
-               Text="{Binding Naslov}"
-               FontSize="16"
-               FontAttributes="Bold"
-               TextColor="#183E4C"
-               Margin="0,0,0,15"/>
+    <Grid SafeAreaEdges="Container"
+          BackgroundColor="#087F8C">
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding ZavrseniTermini}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="16" FontAttributes="Bold" TextColor="#183E4C"/>
-                            <Label Text="{Binding ImePacijenta, StringFormat='Pacijent: {0}'}" 
-                                   FontSize="13" TextColor="#087F8C" FontAttributes="Bold"
-                                   IsVisible="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}"/>
-                            <Label Text="{Binding Dijagnoza, StringFormat='Dijagnoza: {0}'}" 
-                                   FontSize="13" TextColor="#82949D"
-                                   IsVisible="{Binding Dijagnoza, Converter={StaticResource IsStringNotEmptyConverter}}"/>
+        <Grid RowDefinitions="Auto,*"
+              BackgroundColor="#F5F8FA">
+
+            <!-- ================================== -->
+            <!-- ZAGLAVLJE                          -->
+            <!-- ================================== -->
+
+            <Border Grid.Row="0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,0,28,28"
+                    Padding="20,12,20,26">
+
+                <Border.Background>
+
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+
+                        <GradientStop Color="#087F8C"
+                                      Offset="0"/>
+
+                        <GradientStop Color="#075E69"
+                                      Offset="1"/>
+
+                    </LinearGradientBrush>
+
+                </Border.Background>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- NAVIGACIJA -->
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+
+                        <Border BackgroundColor="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                WidthRequest="44"
+                                HeightRequest="44">
+
+                            <ImageButton Source="arrow_left.png"
+                                         BackgroundColor="Transparent"
+                                         Padding="12"
+                                         SemanticProperties.Description="Povratak na prethodnu stranicu"
+                                         Clicked="Nazad_Clicked"/>
+
+                        </Border>
+
+                        <Label Grid.Column="1"
+                               Text="DentalCare"
+                               FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="#D0F1F2"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <!-- NASLOV STRANICE -->
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Spacing="7"
+                                             VerticalOptions="Center">
+
+                            <Label Text="{Binding Naslov}"
+                                   FontSize="25"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Label Text="{Binding Podnaslov}"
+                                   FontSize="13"
+                                   TextColor="#D0F1F2"
+                                   LineBreakMode="WordWrap"/>
+
                         </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                WidthRequest="60"
+                                HeightRequest="60"
+                                VerticalOptions="Center">
+
+                            <Image Source="history.png"
+                                   WidthRequest="32"
+                                   HeightRequest="32"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- ================================== -->
+            <!-- LISTA HISTORIJE                    -->
+            <!-- ================================== -->
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding ZavrseniTermini}"
+                            SelectionMode="None"
+                            ItemSizingStrategy="MeasureAllItems">
+
+                <CollectionView.ItemsLayout>
+
+                    <LinearItemsLayout Orientation="Vertical"
+                                       ItemSpacing="12"/>
+
+                </CollectionView.ItemsLayout>
+
+                <!-- ================================== -->
+                <!-- STATISTIKA I NASLOV LISTE           -->
+                <!-- ================================== -->
+
+                <CollectionView.Header>
+
+                    <VerticalStackLayout Padding="20,20,20,14"
+                                         Spacing="22">
+
+                        <!-- BROJ ZAVRSENIH POSJETA -->
+
+                        <Border Style="{StaticResource HistoryCard}">
+
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="16">
+
+                                <Border BackgroundColor="#E7F6F5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 16"
+                                        WidthRequest="64"
+                                        HeightRequest="64"
+                                        VerticalOptions="Center">
+
+                                    <Image Source="calendar_check.png"
+                                           WidthRequest="32"
+                                           HeightRequest="32"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="4"
+                                                     VerticalOptions="Center">
+
+                                    <Label Text="{Binding UkupnoTretmana}"
+                                           FontSize="32"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="#087F8C"/>
+
+                                    <Label Text="Završene posjete"
+                                           FontSize="14"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="#183E4C"/>
+
+                                    <Label Text="Ukupno evidentiranih posjeta"
+                                           Style="{StaticResource SecondaryText}"/>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- NASLOV LISTE -->
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+
+                            <Label Text="{Binding NaslovListe}"
+                                   Style="{StaticResource SectionTitle}"
+                                   VerticalOptions="Center"/>
+
+                            <Image Grid.Column="1"
+                                   Source="history.png"
+                                   WidthRequest="22"
+                                   HeightRequest="22"
+                                   VerticalOptions="Center"/>
+
+                        </Grid>
+
+                        <!-- PRAZNO STANJE -->
+
+                        <Border Style="{StaticResource HistoryCard}"
+                                Padding="24"
+                                IsVisible="{Binding NemaHistorije}">
+
+                            <VerticalStackLayout Spacing="14">
+
+                                <Border BackgroundColor="#E7F6F5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 36"
+                                        WidthRequest="72"
+                                        HeightRequest="72"
+                                        HorizontalOptions="Center">
+
+                                    <Image Source="history.png"
+                                           WidthRequest="34"
+                                           HeightRequest="34"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Label Text="Nema zapisa u historiji"
+                                       FontSize="17"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#183E4C"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label Text="{Binding PorukaPrazneHistorije}"
+                                       FontSize="13"
+                                       TextColor="#647D89"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </CollectionView.Header>
+
+                <!-- ================================== -->
+                <!-- KARTICA HISTORIJE                  -->
+                <!-- ================================== -->
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Border Style="{StaticResource HistoryCard}"
+                                Margin="20,0">
+
+                            <VerticalStackLayout Spacing="14">
+
+                                <!-- IME PACIJENTA -->
+
+                                <VerticalStackLayout
+                                    Spacing="12"
+                                    IsVisible="{Binding ImePacijenta, Converter={StaticResource IsStringNotEmptyConverter}}">
+
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="10">
+
+                                        <Border BackgroundColor="#E7F6F5"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 12"
+                                                WidthRequest="42"
+                                                HeightRequest="42">
+
+                                            <Image Source="user.png"
+                                                   WidthRequest="23"
+                                                   HeightRequest="23"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Spacing="3"
+                                                             VerticalOptions="Center">
+
+                                            <Label Text="Pacijent"
+                                                   FontSize="11"
+                                                   TextColor="#647D89"/>
+
+                                            <Label Text="{Binding ImePacijenta}"
+                                                   FontSize="16"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="#183E4C"
+                                                   LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+
+                                    <BoxView Color="#E2EAED"
+                                             HeightRequest="1"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- DATUM I STATUS -->
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="12">
+
+                                    <!-- DATUMSKA KARTICA -->
+
+                                    <Border BackgroundColor="#E7F6F5"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 13"
+                                            WidthRequest="56"
+                                            HeightRequest="62"
+                                            VerticalOptions="Center">
+
+                                        <VerticalStackLayout
+                                            VerticalOptions="Center"
+                                            Spacing="1">
+
+                                            <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd}'}"
+                                                   FontSize="24"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="#087F8C"
+                                                   HorizontalTextAlignment="Center"/>
+
+                                            <Label Text="{Binding DatumVrijeme, StringFormat='{0:MM.yyyy}'}"
+                                                   FontSize="10"
+                                                   TextColor="#647D89"
+                                                   HorizontalTextAlignment="Center"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                    <!-- DATUM I VRIJEME -->
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="6"
+                                                         VerticalOptions="Center">
+
+                                        <Label Text="{Binding DatumVrijeme, StringFormat='{0:dd.MM.yyyy.}'}"
+                                               FontSize="15"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#183E4C"/>
+
+                                        <HorizontalStackLayout Spacing="5">
+
+                                            <Image Source="calendar.png"
+                                                   WidthRequest="15"
+                                                   HeightRequest="15"
+                                                   VerticalOptions="Center"/>
+
+                                            <Label Text="{Binding DatumVrijeme, StringFormat='{0:HH:mm} h'}"
+                                                   FontSize="13"
+                                                   TextColor="#647D89"
+                                                   VerticalOptions="Center"/>
+
+                                        </HorizontalStackLayout>
+
+                                    </VerticalStackLayout>
+
+                                    <!-- STATUS -->
+
+                                    <Border Grid.Column="2"
+                                            BackgroundColor="#E8F5E9"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="10,6"
+                                            VerticalOptions="Start">
+
+                                        <Label Text="Završen"
+                                               FontSize="11"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="#388E3C"/>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!-- DIJAGNOZA / NAPOMENA -->
+
+                                <VerticalStackLayout
+                                    Spacing="12"
+                                    IsVisible="{Binding Dijagnoza, Converter={StaticResource IsStringNotEmptyConverter}}">
+
+                                    <BoxView Color="#E2EAED"
+                                             HeightRequest="1"/>
+
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="10">
+
+                                        <Border BackgroundColor="#F0F4F6"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 10"
+                                                WidthRequest="38"
+                                                HeightRequest="38"
+                                                VerticalOptions="Start">
+
+                                            <Image Source="services.png"
+                                                   WidthRequest="21"
+                                                   HeightRequest="21"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Spacing="5">
+
+                                            <Label Text="Dijagnoza / napomena"
+                                                   FontSize="11"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="#647D89"/>
+
+                                            <Label Text="{Binding Dijagnoza}"
+                                                   FontSize="13"
+                                                   TextColor="#183E4C"
+                                                   LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+
+                                </VerticalStackLayout>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+                <!-- ================================== -->
+                <!-- FOOTER                             -->
+                <!-- ================================== -->
+
+                <CollectionView.Footer>
+
+                    <VerticalStackLayout Padding="20,26,20,24"
+                                         Spacing="8">
+
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                                               Spacing="6">
+
+                            <Image Source="shield_check.png"
+                                   WidthRequest="15"
+                                   HeightRequest="15"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Povjerljiva evidencija posjeta"
+                                   FontSize="12"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <Label Text="DentalCare © 2026"
+                               FontSize="11"
+                               TextColor="#82949D"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </CollectionView.Footer>
+
+            </CollectionView>
+
+        </Grid>
+
     </Grid>
+
 </ContentPage>

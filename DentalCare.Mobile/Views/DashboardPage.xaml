@@ -3,211 +3,921 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="DentalCare.Mobile.Views.DashboardPage"
-    BackgroundColor="#F5F8FA"
+    BackgroundColor="#087F8C"
+    SafeAreaEdges="None"
     Shell.NavBarIsVisible="False">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="24,40,24,30" Spacing="20">
+    <ContentPage.Resources>
 
-            <!-- Header -->
-            <VerticalStackLayout Spacing="5">
-                <Label Text="DentalCare"
-                       FontSize="24"
-                       FontAttributes="Bold"
-                       TextColor="#123B4A"/>
-                <Label Text="{Binding ImeKorisnika, StringFormat='Dobrodošli, {0}!'}"
-                       FontSize="16"
-                       TextColor="#183E4C"
-                       FontAttributes="Bold"/>
-                <Label Text="{Binding Uloga}"
-                       FontSize="13"
-                       TextColor="#82949D"/>
+        <!-- Stilovi kartica -->
+
+        <Style x:Key="DashboardCard" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="Stroke" Value="#E2EAED"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 18"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <Style x:Key="IconContainer" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#E7F6F5"/>
+            <Setter Property="StrokeThickness" Value="0"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 13"/>
+            <Setter Property="WidthRequest" Value="46"/>
+            <Setter Property="HeightRequest" Value="46"/>
+            <Setter Property="HorizontalOptions" Value="Start"/>
+        </Style>
+
+        <Style x:Key="DashboardIcon" TargetType="Image">
+            <Setter Property="WidthRequest" Value="25"/>
+            <Setter Property="HeightRequest" Value="25"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+        </Style>
+
+        <Style x:Key="ChevronIcon" TargetType="Image">
+            <Setter Property="Source" Value="chevron_right.png"/>
+            <Setter Property="WidthRequest" Value="16"/>
+            <Setter Property="HeightRequest" Value="16"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+        </Style>
+
+        <!-- Stilovi teksta -->
+
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+            <Setter Property="TextColor" Value="#183E4C"/>
+        </Style>
+
+        <Style x:Key="CardTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+            <Setter Property="TextColor" Value="#183E4C"/>
+        </Style>
+
+        <Style x:Key="CardDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextColor" Value="#647D89"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid SafeAreaEdges="Container"
+          BackgroundColor="#087F8C">
+
+        <ScrollView BackgroundColor="#F5F8FA">
+
+            <VerticalStackLayout Spacing="0"
+                                 BackgroundColor="#F5F8FA">
+
+                <!-- ====================================== -->
+                <!-- ZAGLAVLJE                              -->
+                <!-- ====================================== -->
+
+                <Border StrokeThickness="0"
+                        StrokeShape="RoundRectangle 0,0,28,28"
+                        Padding="22,14,22,26">
+
+                    <Border.Background>
+                        <LinearGradientBrush
+                            StartPoint="0,0"
+                            EndPoint="1,1">
+
+                            <GradientStop Color="#087F8C" Offset="0"/>
+                            <GradientStop Color="#075E69" Offset="1"/>
+
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <VerticalStackLayout Spacing="22">
+
+                        <!-- Logo i profil -->
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="12">
+
+                            <Border BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 13"
+                                    WidthRequest="44"
+                                    HeightRequest="44">
+
+                                <Image Source="tooth.png"
+                                       WidthRequest="29"
+                                       HeightRequest="29"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <Label Grid.Column="1"
+                                   Text="DentalCare"
+                                   FontSize="23"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   VerticalOptions="Center"/>
+
+                            <Border Grid.Column="2"
+                                    BackgroundColor="#26FFFFFF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 24"
+                                    WidthRequest="46"
+                                    HeightRequest="46">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding ProfilCommand}"/>
+                                </Border.GestureRecognizers>
+
+                                <Image Source="user.png"
+                                       WidthRequest="24"
+                                       HeightRequest="24"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center">
+
+                                    <Image.Behaviors>
+                                        <!-- Profil koristi postojeću SVG ikonicu -->
+                                    </Image.Behaviors>
+
+                                </Image>
+
+                            </Border>
+
+                        </Grid>
+
+                        <!-- Podaci prijavljenog korisnika -->
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="Dobro došli,"
+                                   FontSize="15"
+                                   TextColor="#D0F1F2"/>
+
+                            <Label Text="{Binding ImeKorisnika, StringFormat='{0}!'}"
+                                   FontSize="28"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Border BackgroundColor="#26FFFFFF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 9"
+                                    Padding="12,6"
+                                    Margin="0,4,0,0"
+                                    HorizontalOptions="Start">
+
+                                <Label Text="{Binding Uloga}"
+                                       FontSize="12"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="White"/>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- ====================================== -->
+                <!-- GLAVNI SADRZAJ                         -->
+                <!-- ====================================== -->
+
+                <VerticalStackLayout Padding="20,20,20,24"
+                                     Spacing="22">
+
+                    <!-- PODSJETNIK ZA OSOBLJE -->
+
+                    <Border BackgroundColor="#FFF8E8"
+                            Stroke="#F1DDB0"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="15"
+                            IsVisible="{Binding PrikaziPodsjetnikAdmin}">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+
+                            <Border BackgroundColor="#FFF0CF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    WidthRequest="42"
+                                    HeightRequest="42"
+                                    VerticalOptions="Start">
+
+                                <Image Source="bell.png"
+                                       Style="{StaticResource DashboardIcon}"/>
+
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="4">
+
+                                <Label Text="Podsjetnik"
+                                       FontSize="14"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#92600B"/>
+
+                                <Label Text="{Binding PodsjetnikAdmin}"
+                                       FontSize="13"
+                                       TextColor="#92600B"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- PODSJETNIK ZA PACIJENTA -->
+
+                    <Border BackgroundColor="#E7F6F5"
+                            Stroke="#B9E1DE"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="15"
+                            IsVisible="{Binding PrikaziPodsjetnikPacijent}">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+
+                            <Border BackgroundColor="#D0EEEB"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    WidthRequest="42"
+                                    HeightRequest="42"
+                                    VerticalOptions="Start">
+
+                                <Image Source="calendar_check.png"
+                                       Style="{StaticResource DashboardIcon}"/>
+
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="4">
+
+                                <Label Text="Predstojeći termin"
+                                       FontSize="14"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"/>
+
+                                <Label Text="{Binding PodsjetnikPacijent}"
+                                       FontSize="13"
+                                       TextColor="#39757A"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- BRZE AKCIJE ZA OSOBLJE             -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout
+                        Spacing="12"
+                        IsVisible="{Binding JeAdmin}">
+
+                        <Label Text="Brze akcije"
+                               Style="{StaticResource SectionTitle}"/>
+
+                        <Border StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16">
+
+                            <Border.Background>
+                                <LinearGradientBrush
+                                    StartPoint="0,0"
+                                    EndPoint="1,1">
+
+                                    <GradientStop Color="#087F8C" Offset="0"/>
+                                    <GradientStop Color="#075E69" Offset="1"/>
+
+                                </LinearGradientBrush>
+                            </Border.Background>
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding KreirajTerminCommand}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="13">
+
+                                <Border BackgroundColor="#26FFFFFF"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 13"
+                                        WidthRequest="48"
+                                        HeightRequest="48"
+                                        VerticalOptions="Center">
+
+                                    <Image Source="calendar_plus.png"
+                                           Style="{StaticResource DashboardIcon}"/>
+
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="5"
+                                                     VerticalOptions="Center">
+
+                                    <Label Text="Kreiraj slobodne termine"
+                                           FontSize="15"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="White"/>
+
+                                    <Label Text="Upravljajte rasporedom pregleda"
+                                           FontSize="12"
+                                           TextColor="#D0F1F2"/>
+
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2"
+                                       Text="›"
+                                       FontSize="30"
+                                       TextColor="White"
+                                       VerticalOptions="Center"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- ZAKAZIVANJE TERMINA ZA PACIJENTA   -->
+                    <!-- ================================== -->
+
+                    <Border StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="20"
+                            IsVisible="{Binding JePacijent}">
+
+                        <Border.Background>
+                            <LinearGradientBrush
+                                StartPoint="0,0"
+                                EndPoint="1,1">
+
+                                <GradientStop Color="#087F8C" Offset="0"/>
+                                <GradientStop Color="#075E69" Offset="1"/>
+
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <VerticalStackLayout Spacing="18">
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="12">
+
+                                <VerticalStackLayout Spacing="9">
+
+                                    <Label Text="BRIGA O VAŠEM OSMIJEHU"
+                                           FontSize="10"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="#C8F4F1"/>
+
+                                    <Label Text="Vrijeme je za zdrav osmijeh!"
+                                           FontSize="23"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="White"/>
+
+                                    <Label Text="Zakažite svoj sljedeći pregled."
+                                           FontSize="13"
+                                           TextColor="#D0F1F2"/>
+
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="1"
+                                        BackgroundColor="#1FFFFFFF"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 40"
+                                        WidthRequest="80"
+                                        HeightRequest="80"
+                                        VerticalOptions="Center">
+
+                                    <Image Source="tooth_white.png"
+                                           WidthRequest="53"
+                                           HeightRequest="53"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                </Border>
+
+                            </Grid>
+
+                            <Button Text="Zakaži termin  →"
+                                    Command="{Binding ZakaziTerminCommand}"
+                                    BackgroundColor="White"
+                                    TextColor="#087F8C"
+                                    FontFamily="OpenSansSemibold"
+                                    FontSize="15"
+                                    CornerRadius="12"
+                                    HeightRequest="48"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- UPRAVLJANJE ORDINACIJOM            -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout
+                        Spacing="12"
+                        IsVisible="{Binding JeAdmin}">
+
+                        <Label Text="Upravljanje ordinacijom"
+                               Style="{StaticResource SectionTitle}"/>
+
+                        <Grid ColumnDefinitions="*,*"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="12">
+
+                            <!-- TERMINI -->
+
+                            <Border Grid.Row="0"
+                                    Grid.Column="0"
+                                    Style="{StaticResource DashboardCard}"
+                                    MinimumHeightRequest="132">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding TerminiCommand}"/>
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+
+                                        <Border Style="{StaticResource IconContainer}">
+
+                                            <Image Source="calendar.png"
+                                                   Style="{StaticResource DashboardIcon}"/>
+
+                                        </Border>
+
+                                        <Image Grid.Column="1"
+                                               Style="{StaticResource ChevronIcon}"/>
+
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="Termini"
+                                               Style="{StaticResource CardTitle}"/>
+
+                                        <Label Text="Pregled rasporeda"
+                                               Style="{StaticResource CardDescription}"/>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                            <!-- PACIJENTI -->
+
+                            <Border Grid.Row="0"
+                                    Grid.Column="1"
+                                    Style="{StaticResource DashboardCard}"
+                                    MinimumHeightRequest="132">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding PacijentiCommand}"/>
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+
+                                        <Border Style="{StaticResource IconContainer}">
+
+                                            <Image Source="users.png"
+                                                   Style="{StaticResource DashboardIcon}"/>
+
+                                        </Border>
+
+                                        <Image Grid.Column="1"
+                                               Style="{StaticResource ChevronIcon}"/>
+
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="Pacijenti"
+                                               Style="{StaticResource CardTitle}"/>
+
+                                        <Label Text="Evidencija pacijenata"
+                                               Style="{StaticResource CardDescription}"/>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                            <!-- TRETMANI -->
+
+                            <Border Grid.Row="1"
+                                    Grid.Column="0"
+                                    Style="{StaticResource DashboardCard}"
+                                    MinimumHeightRequest="132">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding TretmaniCommand}"/>
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+
+                                        <Border Style="{StaticResource IconContainer}">
+
+                                            <Image Source="treatment.png"
+                                                   Style="{StaticResource DashboardIcon}"/>
+
+                                        </Border>
+
+                                        <Image Grid.Column="1"
+                                               Style="{StaticResource ChevronIcon}"/>
+
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="Tretmani"
+                                               Style="{StaticResource CardTitle}"/>
+
+                                        <Label Text="Dentalni tretmani"
+                                               Style="{StaticResource CardDescription}"/>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                            <!-- STATISTIKA -->
+
+                            <Border Grid.Row="1"
+                                    Grid.Column="1"
+                                    Style="{StaticResource DashboardCard}"
+                                    MinimumHeightRequest="132">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding StatistikaCommand}"/>
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+
+                                        <Border Style="{StaticResource IconContainer}">
+
+                                            <Image Source="statistics.png"
+                                                   Style="{StaticResource DashboardIcon}"/>
+
+                                        </Border>
+
+                                        <Image Grid.Column="1"
+                                               Style="{StaticResource ChevronIcon}"/>
+
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="Statistika"
+                                               Style="{StaticResource CardTitle}"/>
+
+                                        <Label Text="Pregled poslovanja"
+                                               Style="{StaticResource CardDescription}"/>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </Grid>
+
+                        <!-- HISTORIJA POSJETA -->
+
+                        <Border Style="{StaticResource DashboardCard}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding HistorijaCommand}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="13">
+
+                                <Border Style="{StaticResource IconContainer}">
+
+                                    <Image Source="history.png"
+                                           Style="{StaticResource DashboardIcon}"/>
+
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="4"
+                                                     VerticalOptions="Center">
+
+                                    <Label Text="Historija posjeta"
+                                           Style="{StaticResource CardTitle}"/>
+
+                                    <Label Text="Pregled prethodnih posjeta"
+                                           Style="{StaticResource CardDescription}"/>
+
+                                </VerticalStackLayout>
+
+                                <Image Grid.Column="2"
+                                       Style="{StaticResource ChevronIcon}"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- MOJE ZDRAVLJE - PACIJENT           -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout
+                        Spacing="12"
+                        IsVisible="{Binding JePacijent}">
+
+                        <Label Text="Moje zdravlje"
+                               Style="{StaticResource SectionTitle}"/>
+
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="12">
+
+                            <!-- MOJI TERMINI -->
+
+                            <Border Grid.Column="0"
+                                    Style="{StaticResource DashboardCard}"
+                                    MinimumHeightRequest="132">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding MojiTerminiCommand}"/>
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+
+                                        <Border Style="{StaticResource IconContainer}">
+
+                                            <Image Source="calendar.png"
+                                                   Style="{StaticResource DashboardIcon}"/>
+
+                                        </Border>
+
+                                        <Image Grid.Column="1"
+                                               Style="{StaticResource ChevronIcon}"/>
+
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="Moji termini"
+                                               Style="{StaticResource CardTitle}"/>
+
+                                        <Label Text="Zakazani pregledi"
+                                               Style="{StaticResource CardDescription}"/>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                            <!-- HISTORIJA -->
+
+                            <Border Grid.Column="1"
+                                    Style="{StaticResource DashboardCard}"
+                                    MinimumHeightRequest="132">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding HistorijaCommand}"/>
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+
+                                        <Border Style="{StaticResource IconContainer}">
+
+                                            <Image Source="history.png"
+                                                   Style="{StaticResource DashboardIcon}"/>
+
+                                        </Border>
+
+                                        <Image Grid.Column="1"
+                                               Style="{StaticResource ChevronIcon}"/>
+
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="Historija"
+                                               Style="{StaticResource CardTitle}"/>
+
+                                        <Label Text="Prethodne posjete"
+                                               Style="{StaticResource CardDescription}"/>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </Grid>
+
+                        <!-- DENTALNE USLUGE -->
+
+                        <Border Style="{StaticResource DashboardCard}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding UslugeCommand}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="13">
+
+                                <Border Style="{StaticResource IconContainer}">
+
+                                    <Image Source="services.png"
+                                           Style="{StaticResource DashboardIcon}"/>
+
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="4"
+                                                     VerticalOptions="Center">
+
+                                    <Label Text="Dentalne usluge"
+                                           Style="{StaticResource CardTitle}"/>
+
+                                    <Label Text="Dostupne usluge ordinacije"
+                                           Style="{StaticResource CardDescription}"/>
+
+                                </VerticalStackLayout>
+
+                                <Image Grid.Column="2"
+                                       Style="{StaticResource ChevronIcon}"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- MOJ RACUN                          -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Moj račun"
+                               Style="{StaticResource SectionTitle}"/>
+
+                        <Border Style="{StaticResource DashboardCard}"
+                                Padding="16,6">
+
+                            <VerticalStackLayout Spacing="0">
+
+                                <!-- MOJ PROFIL -->
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="13"
+                                      Padding="0,12"
+                                      MinimumHeightRequest="60">
+
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding ProfilCommand}"/>
+                                    </Grid.GestureRecognizers>
+
+                                    <Border BackgroundColor="#E7F6F5"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            WidthRequest="38"
+                                            HeightRequest="38">
+
+                                        <Image Source="user.png"
+                                               WidthRequest="21"
+                                               HeightRequest="21"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                    <Label Grid.Column="1"
+                                           Text="Moj profil"
+                                           Style="{StaticResource CardTitle}"
+                                           VerticalOptions="Center"/>
+
+                                    <Image Grid.Column="2"
+                                           Style="{StaticResource ChevronIcon}"/>
+
+                                </Grid>
+
+                                <BoxView Color="#E2EAED"
+                                         HeightRequest="1"/>
+
+                                <!-- ODJAVA -->
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="13"
+                                      Padding="0,12"
+                                      MinimumHeightRequest="60">
+
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding OdjaviCommand}"/>
+                                    </Grid.GestureRecognizers>
+
+                                    <Border BackgroundColor="#FDECEC"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            WidthRequest="38"
+                                            HeightRequest="38">
+
+                                        <Image Source="logout.png"
+                                               WidthRequest="21"
+                                               HeightRequest="21"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                    <Label Grid.Column="1"
+                                           Text="Odjavi se"
+                                           FontSize="15"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="#D9534F"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Grid.Column="2"
+                                           Text="›"
+                                           FontSize="25"
+                                           TextColor="#D9534F"
+                                           VerticalOptions="Center"/>
+
+                                </Grid>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- FOOTER                             -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout Spacing="7"
+                                         Padding="0,0,0,8">
+
+                        <HorizontalStackLayout
+                            HorizontalOptions="Center"
+                            Spacing="6">
+
+                            <Image Source="shield_check.png"
+                                   WidthRequest="15"
+                                   HeightRequest="15"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Vaši podaci su zaštićeni"
+                                   FontSize="12"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <Label Text="DentalCare © 2026"
+                               FontSize="11"
+                               TextColor="#82949D"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
 
-            <!-- Podsjetnik za admina -->
-            <Border BackgroundColor="#FFF8E1"
-                    Stroke="#FFE082"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 12"
-                    Padding="15"
-                    IsVisible="{Binding PrikaziPodsjetnikAdmin}">
-                <Label Text="{Binding PodsjetnikAdmin}"
-                       FontSize="14"
-                       FontAttributes="Bold"
-                       TextColor="#B26A00"/>
-            </Border>
+        </ScrollView>
 
-            <!-- Podsjetnik za pacijenta -->
-            <Border BackgroundColor="#E7F6F5"
-                    Stroke="#087F8C"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 12"
-                    Padding="15"
-                    IsVisible="{Binding PrikaziPodsjetnikPacijent}">
-                <Label Text="{Binding PodsjetnikPacijent}"
-                       FontSize="14"
-                       FontAttributes="Bold"
-                       TextColor="#087F8C"/>
-            </Border>
+    </Grid>
 
-            <!-- CTA za pacijenta – Zakaži termin -->
-            <Border BackgroundColor="#087F8C"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 20"
-                    Padding="20"
-                    IsVisible="{Binding JePacijent}">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                    <VerticalStackLayout Spacing="8" VerticalOptions="Center">
-                        <Label Text="ZAKAŽITE PREGLED"
-                               FontSize="11"
-                               FontAttributes="Bold"
-                               TextColor="#C8F4F1"/>
-                        <Label Text="Vrijeme je za zdrav osmijeh!"
-                               FontSize="20"
-                               FontAttributes="Bold"
-                               TextColor="White"/>
-                        <Button Text="Zakaži termin →"
-                                Command="{Binding ZakaziTerminCommand}"
-                                BackgroundColor="White"
-                                TextColor="#087F8C"
-                                FontAttributes="Bold"
-                                FontSize="13"
-                                CornerRadius="12"
-                                HorizontalOptions="Start"
-                                Padding="15,8"/>
-                    </VerticalStackLayout>
-                    <Label Grid.Column="1"
-                           Text="🦷"
-                           FontSize="48"
-                           VerticalOptions="Center"/>
-                </Grid>
-            </Border>
-
-            <!-- Admin mreža -->
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto"
-                  ColumnSpacing="12" RowSpacing="12"
-                  IsVisible="{Binding JeAdmin}">
-
-                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="📅" FontSize="30" HorizontalOptions="Center"/>
-                        <Label Text="Termini" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding TerminiCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="👥" FontSize="30" HorizontalOptions="Center"/>
-                        <Label Text="Pacijenti" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding PacijentiCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="🦷" FontSize="30" HorizontalOptions="Center"/>
-                        <Label Text="Tretmani" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding TretmaniCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="📊" FontSize="30" HorizontalOptions="Center"/>
-                        <Label Text="Statistika" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding StatistikaCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#E2EAED" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="90">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="➕" FontSize="26" HorizontalOptions="Center"/>
-                        <Label Text="Kreiraj slobodne termine" FontSize="14" FontAttributes="Bold" TextColor="#183E4C" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding KreirajTerminCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#E2EAED" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="90">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="📜" FontSize="26" HorizontalOptions="Center"/>
-                        <Label Text="Historija posjeta" FontSize="14" FontAttributes="Bold" TextColor="#183E4C" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding HistorijaCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-            </Grid>
-
-            <!-- Pacijent mreža -->
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
-                  ColumnSpacing="12" RowSpacing="12"
-                  IsVisible="{Binding JePacijent}">
-
-                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#087F8C" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="📅" FontSize="30" HorizontalOptions="Center"/>
-                        <Label Text="Moji termini" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding MojiTerminiCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="120">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="📜" FontSize="30" HorizontalOptions="Center"/>
-                        <Label Text="Historija" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding HistorijaCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#0A6C78" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="100">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="🦷" FontSize="30" HorizontalOptions="Center"/>
-                        <Label Text="Usluge" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding UslugeCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-            </Grid>
-
-            <!-- Zajedničke kartice -->
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,10,0,0">
-                <Border Grid.Column="0" BackgroundColor="#E2EAED" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="90">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="👤" FontSize="26" HorizontalOptions="Center"/>
-                        <Label Text="Moj profil" FontSize="14" FontAttributes="Bold" TextColor="#183E4C" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ProfilCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border Grid.Column="1" BackgroundColor="#FDECEC" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16" HeightRequest="90">
-                    <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                        <Label Text="🚪" FontSize="26" HorizontalOptions="Center"/>
-                        <Label Text="Odjavi se" FontSize="14" FontAttributes="Bold" TextColor="#D9534F" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding OdjaviCommand}"/>
-                    </Border.GestureRecognizers>
-                </Border>
-            </Grid>
-
-        </VerticalStackLayout>
-    </ScrollView>
 </ContentPage>

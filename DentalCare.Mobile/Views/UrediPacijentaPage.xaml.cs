@@ -6,17 +6,66 @@ public partial class UrediPacijentaPage : ContentPage
 {
     private readonly UrediPacijentaViewModel _vm;
 
-    public UrediPacijentaPage(UrediPacijentaViewModel vm)
+    private bool _navigacijaUToku;
+
+    public UrediPacijentaPage(
+        UrediPacijentaViewModel vm)
     {
         InitializeComponent();
+
         BindingContext = vm;
+
         _vm = vm;
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        // Učitaj pacijenta tek kada se stranica pojavi
-        await _vm.UcitajPacijenta(_vm.PacijentId);
+
+        if (!_vm.CuvanjeUToku)
+        {
+            await _vm.UcitajPacijenta(
+                _vm.PacijentId);
+        }
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        _vm.NapustiStranicu();
+    }
+
+    private async void Nazad_Clicked(
+        object sender, EventArgs e)
+    {
+        if (_navigacijaUToku || _vm.CuvanjeUToku)
+            return;
+
+        _navigacijaUToku = true;
+
+        try
+        {
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception)
+        {
+            await DisplayAlert(
+                "Greška",
+                "Nije moguće vratiti se na prethodnu stranicu.",
+                "OK");
+        }
+        finally
+        {
+            _navigacijaUToku = false;
+        }
+    }
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (_vm.CuvanjeUToku || _navigacijaUToku)
+            return true;
+
+        return base.OnBackButtonPressed();
     }
 }

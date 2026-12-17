@@ -11,6 +11,9 @@ namespace DentalCare.Mobile.ViewModels
         private readonly AuthService _auth;
         private readonly DatabaseService _db;
 
+        private bool _navigacijaUToku;
+        private int _verzijaPodsjetnika;
+
         public DashboardViewModel(AuthService auth, DatabaseService db)
         {
             _auth = auth;
@@ -18,51 +21,97 @@ namespace DentalCare.Mobile.ViewModels
 
             OdjaviCommand = new Command(async () =>
             {
-                _auth.Odjavi();
-                await Shell.Current.GoToAsync("//LoginPage");
+                if (_navigacijaUToku)
+                    return;
+
+                _navigacijaUToku = true;
+
+                try
+                {
+                    _auth.Odjavi();
+
+                    _verzijaPodsjetnika++;
+
+                    PodsjetnikAdmin = string.Empty;
+                    PodsjetnikPacijent = string.Empty;
+
+                    await Shell.Current.GoToAsync("//LoginPage");
+                }
+                finally
+                {
+                    _navigacijaUToku = false;
+                }
             });
 
             ProfilCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(ProfilPage)));
+                await NavigirajAsync(nameof(ProfilPage)));
 
             TerminiCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(TerminiPage)));
+                await NavigirajAsync(
+                    nameof(TerminiPage),
+                    zahtijevaAdmina: true));
 
             PacijentiCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(PacijentiPage)));
+                await NavigirajAsync(
+                    nameof(PacijentiPage),
+                    zahtijevaAdmina: true));
 
             TretmaniCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(TretmaniPage)));
+                await NavigirajAsync(
+                    nameof(TretmaniPage),
+                    zahtijevaAdmina: true));
 
             StatistikaCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(StatistikaPage)));
+                await NavigirajAsync(
+                    nameof(StatistikaPage),
+                    zahtijevaAdmina: true));
 
             MojiTerminiCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(MojiTerminiPage)));
+                await NavigirajAsync(
+                    nameof(MojiTerminiPage),
+                    zahtijevaPacijenta: true));
 
             ZakaziTerminCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(ZakaziTerminPage)));
+                await NavigirajAsync(
+                    nameof(ZakaziTerminPage),
+                    zahtijevaPacijenta: true));
+
+            // Historija je dostupna svim prijavljenim korisnicima.
 
             HistorijaCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(HistorijaPage)));
+                await NavigirajAsync(nameof(HistorijaPage)));
 
             KreirajTerminCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(KreirajTerminPage)));
+                await NavigirajAsync(
+                    nameof(KreirajTerminPage),
+                    zahtijevaAdmina: true));
 
             UslugeCommand = new Command(async () =>
-                await Shell.Current.GoToAsync(nameof(UslugePage)));
-
-            // Učitaj podsjetnike u pozadini
-            Task.Run(async () => await UcitajPodsjetnike());
+                await NavigirajAsync(nameof(UslugePage)));
         }
 
-        public string ImeKorisnika => _auth.TrenutniKorisnik?.ImePrezime ?? "Korisnik";
-        public string Uloga => _auth.TrenutniKorisnik?.Uloga ?? "Nepoznato";
+        // ==========================================
+        // PODACI O KORISNIKU
+        // ==========================================
 
-        public bool JeAdmin => Uloga == "Stomatolog" || Uloga == "Zubotehnicar";
-        public bool JePacijent => Uloga == "Pacijent";
+        public string ImeKorisnika =>
+            _auth.TrenutniKorisnik?.ImePrezime ?? "Korisnik";
+
+        public string Uloga =>
+            _auth.TrenutniKorisnik?.Uloga ?? "Nepoznato";
+
+        public bool JeAdmin =>
+            Uloga == "Stomatolog" || Uloga == "Zubotehnicar";
+
+        public bool JePacijent =>
+            Uloga == "Pacijent";
+
+        // ==========================================
+        // PODSJETNICI
+        // ==========================================
 
         private string _podsjetnikAdmin = string.Empty;
+
         public string PodsjetnikAdmin
         {
             get => _podsjetnikAdmin;
@@ -75,6 +124,7 @@ namespace DentalCare.Mobile.ViewModels
         }
 
         private string _podsjetnikPacijent = string.Empty;
+
         public string PodsjetnikPacijent
         {
             get => _podsjetnikPacijent;
@@ -86,8 +136,17 @@ namespace DentalCare.Mobile.ViewModels
             }
         }
 
-        public bool PrikaziPodsjetnikAdmin => !string.IsNullOrWhiteSpace(PodsjetnikAdmin);
-        public bool PrikaziPodsjetnikPacijent => !string.IsNullOrWhiteSpace(PodsjetnikPacijent);
+        public bool PrikaziPodsjetnikAdmin =>
+            JeAdmin &&
+            !string.IsNullOrWhiteSpace(PodsjetnikAdmin);
+
+        public bool PrikaziPodsjetnikPacijent =>
+            JePacijent &&
+            !string.IsNullOrWhiteSpace(PodsjetnikPacijent);
+
+        // ==========================================
+        // KOMANDE
+        // ==========================================
 
         public ICommand OdjaviCommand { get; }
         public ICommand ProfilCommand { get; }
@@ -101,38 +160,188 @@ namespace DentalCare.Mobile.ViewModels
         public ICommand KreirajTerminCommand { get; }
         public ICommand UslugeCommand { get; }
 
-        private async Task UcitajPodsjetnike()
+        // ==========================================
+        // KONTROLA PRISTUPA I NAVIGACIJE
+        // ==========================================
+
+        private async Task NavigirajAsync(
+            string ruta,
+            bool zahtijevaAdmina = false,
+            bool zahtijevaPacijenta = false)
         {
-            if (_auth.TrenutniKorisnik == null) return;
+            if (_navigacijaUToku)
+                return;
 
-            var sviTermini = await _db.SviTerminiAsync();
-            var danas = DateTime.Today;
+            _navigacijaUToku = true;
 
-            if (JeAdmin)
+            try
             {
-                // Admin – broj zauzetih termina danas
-                var danasnji = sviTermini
-                    .Where(t => t.DatumVrijeme.Date == danas && t.Status == "Zauzet")
-                    .ToList();
+                if (_auth.TrenutniKorisnik == null)
+                {
+                    await Shell.Current.GoToAsync("//LoginPage");
+                    return;
+                }
 
-                if (danasnji.Count > 0)
-                    PodsjetnikAdmin = $"📅 Danas imate {danasnji.Count} termin(a).";
+                if ((!JeAdmin && !JePacijent) ||
+                    (zahtijevaAdmina && !JeAdmin) ||
+                    (zahtijevaPacijenta && !JePacijent))
+                {
+                    await Application.Current!.MainPage!.DisplayAlert(
+                        "Pristup odbijen",
+                        "Nemate dozvolu za pristup ovoj stranici.",
+                        "OK");
+
+                    return;
+                }
+
+                await Shell.Current.GoToAsync(ruta);
             }
-            else if (JePacijent)
+            catch (Exception)
             {
-                // Pacijent – ima li termin danas
-                var mojDanasnji = sviTermini
-                    .FirstOrDefault(t => t.DatumVrijeme.Date == danas
-                                      && t.PacijentId == _auth.TrenutniKorisnik.Id
-                                      && t.Status == "Zauzet");
-
-                if (mojDanasnji != null)
-                    PodsjetnikPacijent = $"🦷 Imate termin danas u {mojDanasnji.DatumVrijeme:HH:mm}!";
+                await Application.Current!.MainPage!.DisplayAlert(
+                    "Greška",
+                    "Nije moguće otvoriti stranicu.",
+                    "OK");
+            }
+            finally
+            {
+                _navigacijaUToku = false;
             }
         }
 
+        // ==========================================
+        // OSVJEZAVANJE PODSJETNIKA
+        // ==========================================
+
+        public async Task UcitajPodsjetnike()
+        {
+            int verzija = ++_verzijaPodsjetnika;
+
+            var korisnik = _auth.TrenutniKorisnik;
+
+            // Osvjezavanje podataka o prijavljenom korisniku.
+
+            OnPropertyChanged(nameof(ImeKorisnika));
+            OnPropertyChanged(nameof(Uloga));
+            OnPropertyChanged(nameof(JeAdmin));
+            OnPropertyChanged(nameof(JePacijent));
+
+            // Uklanjanje prethodnih podsjetnika.
+
+            PodsjetnikAdmin = string.Empty;
+            PodsjetnikPacijent = string.Empty;
+
+            if (korisnik == null)
+                return;
+
+            try
+            {
+                // ==================================
+                // PODSJETNIK ZA OSOBLJE
+                // ==================================
+
+                if (JeAdmin)
+                {
+                    var sviTermini = await _db.SviTerminiAsync();
+
+                    if (_auth.TrenutniKorisnik != korisnik ||
+                        verzija != _verzijaPodsjetnika)
+                        return;
+
+                    var danas = DateTime.Today;
+
+                    var brojTermina = sviTermini.Count(t =>
+                        t.DatumVrijeme.Date == danas &&
+                        t.Status == "Zauzet");
+
+                    PodsjetnikAdmin = brojTermina > 0
+                        ? $"Danas imate {brojTermina} termin(a)."
+                        : string.Empty;
+                }
+
+                // ==================================
+                // PODSJETNIK ZA PACIJENTA
+                // ==================================
+
+                else if (JePacijent)
+                {
+                    var mojiTermini =
+                        await _db.TerminiPacijentaAsync(korisnik.Id);
+
+                    if (_auth.TrenutniKorisnik != korisnik ||
+                        verzija != _verzijaPodsjetnika)
+                        return;
+
+                    var sada = DateTime.Now;
+                    var danas = sada.Date;
+                    var sutra = danas.AddDays(1);
+
+                    // Pronalazak najblizeg predstojeceg termina.
+
+                    var najbliziTermin = mojiTermini
+                        .Where(t =>
+                            t.PacijentId == korisnik.Id &&
+                            t.Status == "Zauzet" &&
+                            t.DatumVrijeme >= sada)
+                        .OrderBy(t => t.DatumVrijeme)
+                        .FirstOrDefault();
+
+                    // Pacijent nema predstojećih termina.
+
+                    if (najbliziTermin == null)
+                    {
+                        PodsjetnikPacijent = string.Empty;
+                        return;
+                    }
+
+                    var datumTermina =
+                        najbliziTermin.DatumVrijeme;
+
+                    // Termin je danas.
+
+                    if (datumTermina.Date == danas)
+                    {
+                        PodsjetnikPacijent =
+                            $"Danas imate termin u {datumTermina:HH:mm} h!";
+                    }
+
+                    // Termin je sutra.
+
+                    else if (datumTermina.Date == sutra)
+                    {
+                        PodsjetnikPacijent =
+                            $"Sutra imate termin u {datumTermina:HH:mm} h!";
+                    }
+
+                    // Termin je neki drugi dan.
+
+                    else
+                    {
+                        PodsjetnikPacijent =
+                            $"Imate zakazan termin {datumTermina:dd.MM.yyyy.} " +
+                            $"u {datumTermina:HH:mm} h.";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    $"Greška pri učitavanju podsjetnika: {ex.Message}");
+            }
+        }
+
+        // ==========================================
+        // PROPERTY CHANGED
+        // ==========================================
+
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string? name = null)
-            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
+        protected void OnPropertyChanged(
+            [CallerMemberName] string? name = null)
+        {
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(name));
+        }
     }
 }

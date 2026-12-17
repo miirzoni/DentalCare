@@ -3,26 +3,416 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="DentalCare.Mobile.Views.UslugePage"
-    BackgroundColor="#F5F8FA"
-    Title="Usluge">
+    BackgroundColor="#087F8C"
+    SafeAreaEdges="None"
+    Shell.NavBarIsVisible="False"
+    Title="Dentalne usluge">
 
-    <Grid RowDefinitions="Auto,*" Padding="20">
+    <ContentPage.Resources>
 
-        <Label Grid.Row="0"
-               Text="Stomatološke usluge koje nudimo:"
-               FontSize="16"
-               FontAttributes="Bold"
-               TextColor="#183E4C"
-               Margin="0,0,0,15"/>
+        <ResourceDictionary>
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Usluge}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border BackgroundColor="White" Stroke="#E2EAED" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,5">
-                        <Label Text="{Binding .}" FontSize="15" TextColor="#183E4C"/>
+            <Style x:Key="ServiceCard"
+                   TargetType="Border">
+
+                <Setter Property="BackgroundColor"
+                        Value="White"/>
+
+                <Setter Property="Stroke"
+                        Value="#E2EAED"/>
+
+                <Setter Property="StrokeThickness"
+                        Value="1"/>
+
+                <Setter Property="StrokeShape"
+                        Value="RoundRectangle 18"/>
+
+                <Setter Property="Padding"
+                        Value="16"/>
+
+            </Style>
+
+            <Style x:Key="ServiceTitle"
+                   TargetType="Label">
+
+                <Setter Property="FontSize"
+                        Value="16"/>
+
+                <Setter Property="FontFamily"
+                        Value="OpenSansSemibold"/>
+
+                <Setter Property="TextColor"
+                        Value="#183E4C"/>
+
+            </Style>
+
+            <Style x:Key="ServiceDescription"
+                   TargetType="Label">
+
+                <Setter Property="FontSize"
+                        Value="13"/>
+
+                <Setter Property="TextColor"
+                        Value="#647D89"/>
+
+                <Setter Property="LineBreakMode"
+                        Value="WordWrap"/>
+
+            </Style>
+
+        </ResourceDictionary>
+
+    </ContentPage.Resources>
+
+    <Grid SafeAreaEdges="Container"
+          BackgroundColor="#087F8C">
+
+        <Grid RowDefinitions="Auto,*"
+              BackgroundColor="#F5F8FA">
+
+            <!-- ================================== -->
+            <!-- ZAGLAVLJE                          -->
+            <!-- ================================== -->
+
+            <Border Grid.Row="0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,0,28,28"
+                    Padding="20,12,20,26">
+
+                <Border.Background>
+
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+
+                        <GradientStop Color="#087F8C"
+                                      Offset="0"/>
+
+                        <GradientStop Color="#075E69"
+                                      Offset="1"/>
+
+                    </LinearGradientBrush>
+
+                </Border.Background>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- NAVIGACIJA -->
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+
+                        <Border BackgroundColor="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                WidthRequest="44"
+                                HeightRequest="44">
+
+                            <ImageButton Source="arrow_left.png"
+                                         BackgroundColor="Transparent"
+                                         Padding="12"
+                                         Clicked="Nazad_Clicked"
+                                         SemanticProperties.Description="Povratak na prethodnu stranicu"/>
+
+                        </Border>
+
+                        <Label Grid.Column="1"
+                               Text="DentalCare"
+                               FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="#D0F1F2"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <!-- NASLOV -->
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Spacing="7"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Dentalne usluge"
+                                   FontSize="27"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"/>
+
+                            <Label Text="Upoznajte naše usluge i tretmane"
+                                   FontSize="13"
+                                   TextColor="#D0F1F2"
+                                   LineBreakMode="WordWrap"/>
+
+                        </VerticalStackLayout>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                WidthRequest="60"
+                                HeightRequest="60"
+                                VerticalOptions="Center">
+
+                            <Image Source="tooth.png"
+                                   WidthRequest="34"
+                                   HeightRequest="34"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- ================================== -->
+            <!-- SADRZAJ STRANICE                   -->
+            <!-- ================================== -->
+
+            <ScrollView Grid.Row="1"
+                        BackgroundColor="#F5F8FA">
+
+                <VerticalStackLayout Padding="20,20,20,26"
+                                     Spacing="20">
+
+                    <!-- UVODNA KARTICA -->
+
+                    <Border BackgroundColor="#E7F6F5"
+                            Stroke="#C9E8E5"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="16">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="14">
+
+                            <Border BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    VerticalOptions="Center">
+
+                                <Image Source="tooth.png"
+                                       WidthRequest="28"
+                                       HeightRequest="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="6"
+                                                 VerticalOptions="Center">
+
+                                <Label Text="Brinemo o vašem osmijehu"
+                                       FontSize="16"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="#087F8C"
+                                       LineBreakMode="WordWrap"/>
+
+                                <Label Text="Dentalna njega prilagođena vašim potrebama."
+                                       FontSize="12"
+                                       TextColor="#647D89"
+                                       LineBreakMode="WordWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
                     </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+
+                    <!-- NASLOV LISTE USLUGA -->
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="10">
+
+                        <Label Text="Naše usluge"
+                               FontSize="19"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="#183E4C"
+                               VerticalOptions="Center"/>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#E7F6F5"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 9"
+                                Padding="12,7">
+
+                            <Label Text="{Binding UkupnoUsluga, StringFormat='{0} usluga'}"
+                                   FontSize="12"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#087F8C"/>
+
+                        </Border>
+
+                    </Grid>
+
+                    <!-- ================================== -->
+                    <!-- LISTA DENTALNIH USLUGA             -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout
+                        Spacing="12"
+                        BindableLayout.ItemsSource="{Binding Usluge}">
+
+                        <BindableLayout.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border Style="{StaticResource ServiceCard}">
+
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="14">
+
+                                        <!-- IKONICA -->
+
+                                        <Border BackgroundColor="#E7F6F5"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 14"
+                                                WidthRequest="50"
+                                                HeightRequest="50"
+                                                VerticalOptions="Start">
+
+                                            <Image Source="tooth.png"
+                                                   WidthRequest="27"
+                                                   HeightRequest="27"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+
+                                        </Border>
+
+                                        <!-- PODACI O USLUZI -->
+
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Spacing="7">
+
+                                            <Label Text="{Binding Naziv}"
+                                                   Style="{StaticResource ServiceTitle}"
+                                                   LineBreakMode="WordWrap"/>
+
+                                            <Label Text="{Binding Kategorija}"
+                                                   FontSize="11"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="#087F8C"
+                                                   LineBreakMode="WordWrap"/>
+
+                                            <Label Text="{Binding Opis}"
+                                                   Style="{StaticResource ServiceDescription}"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </BindableLayout.ItemTemplate>
+
+                    </VerticalStackLayout>
+
+                    <!-- ================================== -->
+                    <!-- ZAKAZIVANJE TERMINA                -->
+                    <!-- ================================== -->
+
+                    <Border StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="20">
+
+                        <Border.Background>
+
+                            <LinearGradientBrush StartPoint="0,0"
+                                                 EndPoint="1,1">
+
+                                <GradientStop Color="#087F8C"
+                                              Offset="0"/>
+
+                                <GradientStop Color="#075E69"
+                                              Offset="1"/>
+
+                            </LinearGradientBrush>
+
+                        </Border.Background>
+
+                        <VerticalStackLayout Spacing="14">
+
+                            <Border BackgroundColor="#26FFFFFF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14"
+                                    WidthRequest="48"
+                                    HeightRequest="48"
+                                    HorizontalOptions="Start">
+
+                                <Image Source="calendar_plus.png"
+                                       WidthRequest="26"
+                                       HeightRequest="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <Label Text="Zakažite svoj pregled"
+                                   FontSize="21"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"/>
+
+                            <Label Text="Za više informacija i odabir odgovarajućeg tretmana zakažite termin u našoj ordinaciji."
+                                   FontSize="13"
+                                   TextColor="#D0F1F2"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Button Text="Zakaži termin"
+                                    BackgroundColor="White"
+                                    TextColor="#087F8C"
+                                    FontSize="14"
+                                    FontFamily="OpenSansSemibold"
+                                    CornerRadius="12"
+                                    HeightRequest="48"
+                                    Clicked="ZakaziTermin_Clicked"
+                                    Margin="0,4,0,0"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- ================================== -->
+                    <!-- FOOTER                             -->
+                    <!-- ================================== -->
+
+                    <VerticalStackLayout Spacing="8"
+                                         Margin="0,6,0,0">
+
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                                               Spacing="6">
+
+                            <Image Source="shield_check.png"
+                                   WidthRequest="16"
+                                   HeightRequest="16"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Vaše oralno zdravlje je naš prioritet"
+                                   FontSize="11"
+                                   TextColor="#647D89"
+                                   VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <Label Text="DentalCare © 2026"
+                               FontSize="11"
+                               TextColor="#82949D"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </ScrollView>
+
+        </Grid>
+
     </Grid>
+
 </ContentPage>
